@@ -24,6 +24,18 @@ const nextConfig = {
         protocol: "https",
         hostname: "khushii.org",
       },
+       {
+        protocol: "https",
+        hostname: "www.ruralvoice.in",
+      },
+      {
+        protocol: "https",
+        hostname: "give.do",
+      },
+      {
+        protocol: "https",
+        hostname: "files.globalgiving.org",
+      },
     ],
   },
   experimental: {

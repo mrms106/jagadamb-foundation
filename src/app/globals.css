@@ -5,6 +5,19 @@
 @import "../styles/spacing.css";
 
 /* Reset */
+:root {
+  --color-background: #f7f6f1;
+  --color-text: #211915;
+  --color-surface: #ffffff;
+  --color-primary: #e65c17;
+  --color-primary-light: #f2ad42;
+  --color-muted: #686761;
+
+  --font-body: var(--font-mukta);
+
+  --text-base: 16px;
+  --line-relaxed: 1.7;
+}
 
 * {
   margin: 0;
