@@ -1,7 +1,7 @@
 
 /* =========================================
    JAGADAMB FOUNDATION
-   HERO HIGHLIGHTS STRIP
+   CURVED HERO HIGHLIGHTS PANEL
 ========================================= */
 
 .hero-highlights {
@@ -12,35 +12,61 @@
 
   position: relative;
   z-index: 4;
-  margin-top: -42px;
-  min-height: 92px;
-  background: var(--hero-ivory);
-  border-radius: 50% 50% 0 0 / 20px 20px 0 0;
+  margin-top: -38px;
+  min-height: 100px;
+  background: transparent;
 }
 
+/* Smooth wide curved panel */
+
+.hero-highlights::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -2%;
+  width: 100%;
+  height: 100%;
+  min-height: 100px;
+
+  background: var(--hero-ivory);
+
+  border-radius: 50% 50% 0 0 / 42px 42px 0 0;
+
+  box-shadow: 0 -5px 20px rgba(37, 27, 25, 0.025);
+}
+
+/* Content layout */
+
 .hero-highlights-inner {
+  position: relative;
+  z-index: 1;
+
   width: min(1280px, 92%);
-  min-height: 92px;
+  min-height: 100px;
+
   margin: 0 auto;
-  padding: 15px 0 18px;
+  padding: 17px 0 20px;
+
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
 }
 
-/* Highlight item */
+/* Highlight items */
 
 .hero-highlight-item {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 13px;
-  padding: 5px 15px;
+
+  gap: 14px;
+  padding: 6px 15px;
   min-width: 0;
 }
 
 .hero-highlight-item:not(:last-child) {
-  border-right: 1px solid rgba(37, 27, 25, 0.06);
+  border-right: 1px solid rgba(37, 27, 25, 0.045);
 }
 
 /* Icons */
@@ -48,9 +74,10 @@
 .hero-highlight-icon {
   flex-shrink: 0;
   color: var(--hero-orange);
+
   transition:
-    transform 0.25s ease,
-    color 0.25s ease;
+    transform 0.3s ease,
+    color 0.3s ease;
 }
 
 .hero-highlight-item:hover .hero-highlight-icon {
@@ -63,7 +90,9 @@
 .hero-highlight-text h2,
 .hero-highlight-text p {
   margin: 0;
+
   color: var(--hero-text);
+
   font-size: 13px;
   font-weight: 800;
   line-height: 1.35;
@@ -78,8 +107,17 @@
 ========================================= */
 
 @media (max-width: 900px) {
+  .hero-highlights {
+    margin-top: -32px;
+  }
+
+  .hero-highlights::before {
+    border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+  }
+
   .hero-highlights-inner {
     width: 96%;
+    padding: 15px 0 18px;
   }
 
   .hero-highlight-item {
@@ -104,14 +142,23 @@
 
 @media (max-width: 600px) {
   .hero-highlights {
-    margin-top: -35px;
-    border-radius: 24px 24px 0 0;
+    margin-top: -25px;
+    min-height: auto;
+  }
+
+  .hero-highlights::before {
+    left: 0;
+    width: 100%;
+    min-height: 100%;
+    border-radius: 28px 28px 0 0;
   }
 
   .hero-highlights-inner {
     width: 92%;
     min-height: auto;
-    padding: 16px 0;
+
+    padding: 18px 0;
+
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px 8px;
   }

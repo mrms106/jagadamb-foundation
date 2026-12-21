@@ -1,333 +1,526 @@
 
 /* =========================================
-   JAGADAMB FOUNDATION HERO
-   Warm Ivory / Orange / Deep Charcoal
+   JAGADAMB FOUNDATION
+   Premium Animated Hero Slider
 ========================================= */
 
-.hero-slider {
-  --hero-orange: #e65c17;
-  --hero-orange-dark: #c94a0b;
-  --hero-text: #251b19;
-  --hero-muted: #4c403b;
-  --hero-ivory: #fffaf3;
+.jag-hero {
+  --hero-orange: #e65b18;
+  --hero-orange-dark: #c94a12;
+  --hero-orange-light: #ff9b25;
+  --hero-ink: #25120e;
+  --hero-cream: #fff8ee;
+  --hero-muted: #493b34;
 
   position: relative;
-  min-height: 440px;
-  height: clamp(440px, 43vw, 570px);
+  width: 100%;
   overflow: hidden;
-  background: #f5e8d7;
+  background: #f8eee1;
   isolation: isolate;
 }
 
-/* Background image */
+/* =========================================
+   HERO VISUAL
+========================================= */
 
-.hero-image-layer {
-  position: absolute;
-  inset: 0;
-  z-index: -3;
+.jag-hero-visual {
+  position: relative;
+  width: 100%;
+  height: min(680px, 76vh);
+  min-height: 520px;
+  overflow: hidden;
 }
 
-.hero-background-image {
+.jag-hero-slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: opacity, transform;
+}
+
+/* =========================================
+   BACKGROUND IMAGE
+========================================= */
+
+.jag-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.jag-hero-photo {
   object-fit: cover;
-  object-position: center 40%;
+  object-position: center;
+  will-change: transform;
 }
 
-/* Text readability overlay */
-
-.hero-image-overlay {
+.jag-hero-photo-shade {
   position: absolute;
   inset: 0;
-  z-index: -2;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 250, 243, 0.98) 0%,
-    rgba(255, 250, 243, 0.94) 28%,
-    rgba(255, 250, 243, 0.74) 43%,
-    rgba(255, 250, 243, 0.12) 65%,
-    rgba(255, 250, 243, 0) 100%
-  );
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(29, 17, 11, 0.04) 0%,
+      rgba(29, 17, 11, 0.02) 48%,
+      rgba(29, 17, 11, 0.13) 100%
+    );
 }
 
-/* Main content */
+/* =========================================
+   IVORY WATERCOLOUR BACKGROUND
+   Soft organic pigment behind the text only
+========================================= */
 
-.hero-container {
-  width: min(1280px, 92%);
-  height: 100%;
-  margin: 0 auto;
+.jag-hero-wash {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+
+  top: -12%;
+  left: -10%;
+  width: 88%;
+  height: 124%;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 22%,
+      rgba(255, 239, 215, 0.96) 0%,
+      rgba(255, 239, 215, 0.7) 35%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse at 35% 48%,
+      rgba(255, 250, 243, 0.98) 0%,
+      rgba(255, 250, 243, 0.92) 35%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse at 18% 82%,
+      rgba(255, 246, 232, 0.96) 0%,
+      rgba(255, 246, 232, 0.62) 38%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse at 68% 52%,
+      rgba(255, 249, 240, 0.48) 0%,
+      transparent 72%
+    );
+
+  -webkit-mask-image:
+    radial-gradient(
+      ellipse 76% 70% at 35% 50%,
+      #000 32%,
+      rgba(0, 0, 0, 0.88) 50%,
+      rgba(0, 0, 0, 0.48) 70%,
+      transparent 100%
+    );
+
+  mask-image:
+    radial-gradient(
+      ellipse 76% 70% at 35% 50%,
+      #000 32%,
+      rgba(0, 0, 0, 0.88) 50%,
+      rgba(0, 0, 0, 0.48) 70%,
+      transparent 100%
+    );
+
+  filter: blur(12px);
+  transform-origin: left center;
+  will-change: opacity, transform, filter;
+}
+
+/* =========================================
+   ORANGE PIGMENT
+   Slowly spreading and fading
+========================================= */
+
+.jag-hero-orange-wash {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+
+  top: -5%;
+  left: -5%;
+  width: 72%;
+  height: 110%;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgba(237, 157, 82, 0.25) 0%,
+      rgba(237, 157, 82, 0.1) 36%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse at 55% 72%,
+      rgba(226, 96, 42, 0.16) 0%,
+      rgba(226, 96, 42, 0.06) 40%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse at 30% 90%,
+      rgba(255, 223, 185, 0.24) 0%,
+      transparent 65%
+    );
+
+  -webkit-mask-image:
+    radial-gradient(
+      ellipse 78% 68% at 35% 50%,
+      #000 30%,
+      rgba(0, 0, 0, 0.7) 55%,
+      transparent 100%
+    );
+
+  mask-image:
+    radial-gradient(
+      ellipse 78% 68% at 35% 50%,
+      #000 30%,
+      rgba(0, 0, 0, 0.7) 55%,
+      transparent 100%
+    );
+
+  filter: blur(20px);
+  mix-blend-mode: multiply;
+  transform-origin: left center;
+  will-change: opacity, transform;
+}
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.jag-hero-container {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+
   display: flex;
   align-items: center;
+
+  width: min(1280px, 90%);
+  height: 100%;
+
+  margin: 0;
+  padding: 45px 0;
+
+  transform: translateX(-50%);
 }
 
-.hero-content {
-  width: 48%;
-  max-width: 570px;
-  padding: 35px 0 75px;
+.jag-hero-content {
+  position: relative;
+  z-index: 3;
+
+  width: 100%;
+  max-width: 650px;
 }
 
-/* Eyebrow */
+/* =========================================
+   EYEBROW
+========================================= */
 
-.hero-eyebrow {
-  display: inline-block;
-  margin-bottom: 13px;
-  color: #392722;
+.jag-hero-eyebrow {
+  display: block;
+  margin-bottom: 18px;
+
+  color: var(--hero-ink);
+
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 3px;
+  line-height: 1.5;
 }
 
-/* Main heading */
+/* =========================================
+   HEADING
+========================================= */
 
-.hero-title {
+.jag-hero-title {
   margin: 0;
-  color: var(--hero-text);
+  max-width: 680px;
+
+  color: var(--hero-ink);
+
   font-family: var(--font-heading);
-  font-size: clamp(38px, 4.2vw, 62px);
+  font-size: clamp(44px, 5.2vw, 76px);
   font-weight: 850;
   line-height: 1.04;
-  letter-spacing: -1.8px;
+  letter-spacing: -2.8px;
+
+  text-wrap: balance;
 }
 
-.hero-title span {
+.jag-hero-highlight {
+  display: inline-block;
+
+  background: linear-gradient(
+    100deg,
+    #d94b0d 0%,
+    #ed681c 48%,
+    #d94b0d 100%
+  );
+
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+
   color: var(--hero-orange);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* Description */
+/* =========================================
+   DESCRIPTION
+========================================= */
 
-.hero-description {
-  max-width: 440px;
-  margin: 18px 0 22px;
+.jag-hero-description {
+  max-width: 490px;
+  margin: 22px 0 26px;
+
   color: var(--hero-muted);
+
   font-size: 15px;
-  line-height: 1.65;
+  font-weight: 450;
+  line-height: 1.75;
 }
 
-/* Buttons */
+/* =========================================
+   BUTTONS
+========================================= */
 
-.hero-actions {
+.jag-hero-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
   flex-wrap: wrap;
+  gap: 13px;
 }
 
-.hero-primary-button,
-.hero-secondary-button {
+.jag-hero-primary,
+.jag-hero-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  min-height: 43px;
-  padding: 0 20px;
+  gap: 11px;
+
+  min-height: 48px;
+  padding: 0 22px;
+
   border-radius: 50px;
+
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
+
   transition:
-    transform 0.25s ease,
-    background 0.25s ease,
-    color 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
 }
 
-.hero-primary-button {
+/* Primary CTA */
+
+.jag-hero-primary {
   background: var(--hero-orange);
-  color: #ffffff;
-  box-shadow: 0 5px 14px rgba(230, 92, 23, 0.16);
+  color: #fff;
+
+  border: 1px solid var(--hero-orange);
+
+  box-shadow: 0 7px 20px rgba(218, 83, 22, 0.15);
 }
 
-.hero-primary-button:hover {
+.jag-hero-primary:hover {
   background: var(--hero-orange-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(230, 92, 23, 0.24);
+  border-color: var(--hero-orange-dark);
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 12px 25px rgba(218, 83, 22, 0.22);
 }
 
-.hero-secondary-button {
-  border: 1px solid #a84a2d;
-  background: rgba(255, 250, 243, 0.78);
-  color: #35221b;
+.jag-hero-primary svg {
+  transition: transform 0.3s ease;
 }
 
-.hero-secondary-button:hover {
-  background: #ffffff;
-  transform: translateY(-2px);
+.jag-hero-primary:hover svg {
+  transform: translateX(4px);
 }
 
-/* Slider controls */
+/* Secondary CTA */
 
-.hero-slider-controls {
+.jag-hero-secondary {
+  background: rgba(255, 250, 244, 0.72);
+  color: var(--hero-ink);
+
+  border: 1px solid rgba(160, 62, 31, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+.jag-hero-secondary:hover {
+  background: #fff8ef;
+  transform: translateY(-3px);
+
+  box-shadow: 0 8px 20px rgba(40, 20, 10, 0.08);
+}
+
+/* Play icon */
+
+.jag-hero-play {
+  display: grid;
+  place-items: center;
+
+  width: 21px;
+  height: 21px;
+
+  border-radius: 50%;
+
+  background: var(--hero-ink);
+  color: #fff;
+}
+
+/* =========================================
+   SLIDE CONTROLS
+========================================= */
+
+.jag-hero-controls {
   position: absolute;
+  z-index: 5;
+
   right: 5%;
-  bottom: 82px;
+  bottom: 35px;
+
   display: flex;
   align-items: center;
   gap: 12px;
-  z-index: 5;
 }
 
-.hero-arrow {
+/* Navigation arrows */
+
+.jag-hero-arrow {
   display: grid;
   place-items: center;
+
   width: 34px;
   height: 34px;
-  border: 1px solid rgba(37, 27, 25, 0.2);
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
   border-radius: 50%;
-  background: rgba(255, 250, 243, 0.82);
-  color: var(--hero-text);
+
+  background: rgba(35, 25, 20, 0.35);
+  color: #fff;
+
   cursor: pointer;
-  transition: 0.2s ease;
+  backdrop-filter: blur(8px);
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
 }
 
-.hero-arrow:hover {
+.jag-hero-arrow:hover {
   background: var(--hero-orange);
-  color: #ffffff;
-  border-color: var(--hero-orange);
+  transform: scale(1.08);
 }
 
-.hero-pagination {
+/* Pagination */
+
+.jag-hero-pagination {
   display: flex;
   align-items: center;
   gap: 7px;
 }
 
-.hero-dot {
+.jag-hero-dot {
   width: 8px;
   height: 8px;
   padding: 0;
+
   border: 0;
-  border-radius: 50%;
-  background: rgba(37, 27, 25, 0.35);
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.75);
   cursor: pointer;
-  transition: 0.25s ease;
+
+  transition:
+    width 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
-.hero-dot.active {
-  width: 23px;
-  border-radius: 10px;
+.jag-hero-dot.active {
+  width: 30px;
+
   background: var(--hero-orange);
+
+  box-shadow: 0 0 10px rgba(230, 91, 24, 0.35);
 }
 
 /* =========================================
-   FIXED BOTTOM HIGHLIGHTS STRIP
+   PROGRESS TIMER
 ========================================= */
 
-.hero-highlights {
-  position: relative;
-  z-index: 4;
-  margin-top: -42px;
-  min-height: 92px;
-  background: var(--hero-ivory);
-  border-radius: 50% 50% 0 0 / 20px 20px 0 0;
-}
-
-.hero-highlights-inner {
-  width: min(1280px, 92%);
-  min-height: 92px;
-  margin: 0 auto;
-  padding: 15px 0 18px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  align-items: center;
-}
-
-/* Highlight item */
-
-.hero-highlight-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 13px;
-  padding: 5px 15px;
-  min-width: 0;
-}
-
-.hero-highlight-item:not(:last-child) {
-  border-right: 1px solid rgba(37, 27, 25, 0.06);
-}
-
-.hero-highlight-icon {
-  flex-shrink: 0;
-  color: var(--hero-orange);
-  transition:
-    transform 0.25s ease,
-    color 0.25s ease;
-}
-
-.hero-highlight-item:hover .hero-highlight-icon {
-  transform: translateY(-3px);
-  color: var(--hero-orange-dark);
-}
-
-.hero-highlight-text h2,
-.hero-highlight-text p {
-  margin: 0;
-  color: var(--hero-text);
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.35;
-}
-
-.hero-highlight-text p {
-  font-weight: 600;
-}
-
-/* Screen reader helper */
-
-.sr-only {
+.jag-hero-progress {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
+  z-index: 5;
+
+  right: 5%;
+  bottom: 20px;
+
+  width: 115px;
+  height: 4px;
+
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.jag-hero-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    var(--hero-orange),
+    var(--hero-orange-light)
+  );
+
+  box-shadow: 0 0 8px rgba(230, 91, 24, 0.3);
 }
 
 /* =========================================
    TABLET
 ========================================= */
 
-@media (max-width: 900px) {
-  .hero-slider {
-    height: 480px;
+@media (max-width: 1000px) {
+  .jag-hero-visual {
+    height: 620px;
+    min-height: 500px;
   }
 
-  .hero-content {
-    width: 55%;
+  .jag-hero-content {
+    max-width: 560px;
   }
 
-  .hero-title {
-    font-size: clamp(36px, 5.5vw, 48px);
+  .jag-hero-title {
+    font-size: clamp(42px, 6vw, 62px);
+    letter-spacing: -2px;
   }
 
-  .hero-image-overlay {
-    background: linear-gradient(
-      90deg,
-      rgba(255, 250, 243, 0.98) 0%,
-      rgba(255, 250, 243, 0.9) 40%,
-      rgba(255, 250, 243, 0.45) 65%,
-      rgba(255, 250, 243, 0.1) 100%
-    );
+  .jag-hero-description {
+    max-width: 440px;
+    font-size: 14px;
   }
 
-  .hero-highlights-inner {
-    width: 96%;
-  }
-
-  .hero-highlight-item {
-    gap: 9px;
-    padding: 5px 8px;
-  }
-
-  .hero-highlight-icon {
-    width: 30px;
-    height: 30px;
-  }
-
-  .hero-highlight-text h2,
-  .hero-highlight-text p {
-    font-size: 11px;
+  .jag-hero-wash {
+    width: 95%;
   }
 }
 
@@ -336,153 +529,177 @@
 ========================================= */
 
 @media (max-width: 600px) {
-  .hero-slider {
-    height: 540px;
-    min-height: 540px;
+  .jag-hero-visual {
+    height: 640px;
+    min-height: 560px;
   }
 
-  .hero-background-image {
+  .jag-hero-photo {
     object-position: 62% center;
   }
 
-  .hero-image-overlay {
-    background: linear-gradient(
-      90deg,
-      rgba(255, 250, 243, 0.97) 0%,
-      rgba(255, 250, 243, 0.9) 45%,
-      rgba(255, 250, 243, 0.65) 100%
-    );
+  .jag-hero-photo-shade {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 248, 238, 0.08) 0%,
+        rgba(255, 248, 238, 0.12) 45%,
+        rgba(28, 18, 12, 0.2) 100%
+      );
   }
 
-  .hero-container {
-    width: 90%;
+  .jag-hero-wash {
+    top: -5%;
+    left: -15%;
+    width: 125%;
+    height: 90%;
+
+    background:
+      radial-gradient(
+        ellipse at 15% 22%,
+        rgba(255, 239, 215, 0.96) 0%,
+        rgba(255, 239, 215, 0.78) 38%,
+        transparent 75%
+      ),
+      radial-gradient(
+        ellipse at 35% 48%,
+        rgba(255, 250, 243, 0.98) 0%,
+        rgba(255, 250, 243, 0.94) 42%,
+        transparent 78%
+      );
+
+    -webkit-mask-image:
+      radial-gradient(
+        ellipse 90% 75% at 35% 35%,
+        #000 35%,
+        rgba(0, 0, 0, 0.8) 60%,
+        transparent 100%
+      );
+
+    mask-image:
+      radial-gradient(
+        ellipse 90% 75% at 35% 35%,
+        #000 35%,
+        rgba(0, 0, 0, 0.8) 60%,
+        transparent 100%
+      );
+  }
+
+  .jag-hero-orange-wash {
+    top: 0;
+    left: -10%;
+    width: 115%;
+    height: 80%;
+  }
+
+  .jag-hero-container {
+    width: 88%;
     align-items: flex-start;
+    padding-top: 90px;
   }
 
-  .hero-content {
-    width: 100%;
-    max-width: 420px;
-    padding-top: 65px;
-    padding-bottom: 100px;
+  .jag-hero-content {
+    max-width: 100%;
   }
 
-  .hero-eyebrow {
+  .jag-hero-eyebrow {
+    margin-bottom: 15px;
     font-size: 10px;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
+    letter-spacing: 2.2px;
   }
 
-  .hero-title {
-    font-size: clamp(35px, 9vw, 46px);
+  .jag-hero-title {
+    font-size: clamp(37px, 9vw, 52px);
     line-height: 1.08;
-    letter-spacing: -1px;
+    letter-spacing: -1.8px;
   }
 
-  .hero-description {
-    max-width: 340px;
+  .jag-hero-description {
+    max-width: 390px;
+    margin: 18px 0 23px;
+
     font-size: 13px;
-    margin: 16px 0 19px;
+    line-height: 1.65;
   }
 
-  .hero-actions {
-    gap: 9px;
-  }
-
-  .hero-primary-button,
-  .hero-secondary-button {
-    min-height: 39px;
-    padding: 0 15px;
-    font-size: 11px;
-  }
-
-  .hero-slider-controls {
-    right: 5%;
-    bottom: 85px;
-    gap: 9px;
-  }
-
-  .hero-arrow {
-    width: 30px;
-    height: 30px;
-  }
-
-  .hero-highlights {
-    margin-top: -35px;
-    border-radius: 24px 24px 0 0;
-  }
-
-  .hero-highlights-inner {
-    width: 92%;
-    min-height: auto;
-    padding: 16px 0;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px 8px;
-  }
-
-  .hero-highlight-item {
-    justify-content: flex-start;
-    padding: 5px 7px;
+  .jag-hero-actions {
     gap: 10px;
   }
 
-  .hero-highlight-item:not(:last-child) {
-    border-right: none;
+  .jag-hero-primary,
+  .jag-hero-secondary {
+    min-height: 43px;
+    padding: 0 16px;
+
+    gap: 8px;
+    font-size: 11px;
   }
 
-  .hero-highlight-icon {
+  .jag-hero-controls {
+    right: 6%;
+    bottom: 36px;
+  }
+
+  .jag-hero-arrow {
     width: 30px;
     height: 30px;
   }
 
-  .hero-highlight-text h2,
-  .hero-highlight-text p {
-    font-size: 11px;
+  .jag-hero-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .jag-hero-dot.active {
+    width: 25px;
+  }
+
+  .jag-hero-progress {
+    right: 6%;
+    bottom: 18px;
+
+    width: 100px;
+    height: 3px;
   }
 }
 
-/* Small phones */
+/* =========================================
+   SMALL MOBILE
+========================================= */
 
-@media (max-width: 360px) {
-  .hero-slider {
-    height: 520px;
-    min-height: 520px;
+@media (max-width: 380px) {
+  .jag-hero-visual {
+    height: 600px;
+    min-height: 540px;
   }
 
-  .hero-title {
-    font-size: 33px;
+  .jag-hero-container {
+    padding-top: 75px;
   }
 
-  .hero-actions {
+  .jag-hero-title {
+    font-size: 35px;
+  }
+
+  .jag-hero-actions {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .hero-primary-button,
-  .hero-secondary-button {
-    min-width: 155px;
-  }
-
-  .hero-highlight-item {
-    gap: 7px;
-  }
-
-  .hero-highlight-icon {
-    width: 25px;
-    height: 25px;
+  .jag-hero-primary,
+  .jag-hero-secondary {
+    min-width: 175px;
   }
 }
 
-/* Accessibility */
-
-.hero-slider button:focus-visible,
-.hero-slider a:focus-visible {
-  outline: 3px solid #251b19;
-  outline-offset: 3px;
-}
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-slider *,
-  .hero-highlights * {
+  .jag-hero *,
+  .jag-hero *::before,
+  .jag-hero *::after {
     animation: none !important;
     transition: none !important;
   }
