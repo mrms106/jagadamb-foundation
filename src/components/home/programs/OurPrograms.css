@@ -1,11 +1,16 @@
 
 /* =========================================
    JAGADAMB FOUNDATION
-   MINIMAL PROGRAM EXPLORER
+   MINIMAL PREMIUM PROGRAM EXPLORER
+   BRAND COLORS: RED + SAFFRON + ORANGE
 ========================================= */
 
 .program-explorer {
   --program-red: #ef0e0e;
+  --program-saffron: #ffae18;
+  --program-orange: #f26522;
+  --program-light-saffron: #d99a32;
+
   --program-text: #272522;
   --program-muted: #77716b;
   --program-line: rgba(39, 37, 34, 0.13);
@@ -18,6 +23,10 @@
   background: var(--program-bg);
   color: var(--program-text);
 }
+
+/* =========================================
+   CONTAINER
+========================================= */
 
 .program-explorer-container {
   width: min(1240px, calc(100% - 100px));
@@ -37,7 +46,6 @@
   display: flex;
   align-items: center;
   gap: 12px;
-
   margin-bottom: 25px;
 
   color: var(--program-red);
@@ -49,12 +57,13 @@
 .program-explorer-eyebrow span {
   width: 32px;
   height: 2px;
-  background: var(--program-red);
+  background: var(--program-saffron);
+  transform-origin: left;
+  animation: programEyebrowLine 1s ease both;
 }
 
 .program-explorer-header h2 {
   margin: 0;
-
   font-size: clamp(45px, 6.3vw, 82px);
   line-height: 1.02;
   letter-spacing: -4px;
@@ -95,10 +104,15 @@
 
 .program-explorer-item {
   border-top: 1px solid var(--program-line);
+  transition: border-color 0.35s ease;
 }
 
 .program-explorer-item:last-of-type {
   border-bottom: 1px solid var(--program-line);
+}
+
+.program-explorer-item.is-active {
+  border-top-color: rgba(255, 174, 24, 0.4);
 }
 
 .program-explorer-trigger {
@@ -117,13 +131,25 @@
   cursor: pointer;
 }
 
+/* Number */
+
 .program-explorer-number {
   color: var(--program-muted);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
-  transition: color 0.3s ease;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
 }
+
+.program-explorer-item.is-active .program-explorer-number {
+  color: var(--program-red);
+  transform: translateX(2px);
+}
+
+/* Program title */
 
 .program-explorer-title {
   font-size: clamp(19px, 2vw, 26px);
@@ -133,8 +159,23 @@
 
   transition:
     color 0.3s ease,
-    transform 0.3s ease;
+    transform 0.35s ease;
 }
+
+/* Active title uses saffron, not red */
+
+.program-explorer-item.is-active .program-explorer-title {
+  color: var(--program-saffron) !important;
+  transform: translateX(4px);
+}
+
+.program-explorer-trigger:hover .program-explorer-title {
+  color: var(--program-saffron);
+}
+
+/* =========================================
+   PLUS / MINUS ICON
+========================================= */
 
 .program-explorer-toggle {
   display: flex;
@@ -143,34 +184,30 @@
 
   width: 29px;
   height: 29px;
-  border: 1px solid var(--program-line);
+
+  border: 1px solid rgba(255, 174, 24, 0.5);
   border-radius: 50%;
 
+  color: var(--program-saffron);
+
   transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.3s ease;
+    background 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.program-explorer-item.is-active .program-explorer-number,
-.program-explorer-item.is-active .program-explorer-title {
-  color: var(--program-red);
-}
-
-.program-explorer-item.is-active .program-explorer-title {
-  transform: translateX(3px);
-}
+/* Active button stays saffron */
 
 .program-explorer-item.is-active .program-explorer-toggle {
-  background: var(--program-red);
-  color: #fff;
-  border-color: var(--program-red);
+  background: var(--program-saffron) !important;
+  color: var(--program-text) !important;
+  border-color: var(--program-saffron) !important;
   transform: rotate(180deg);
 }
 
-.program-explorer-trigger:hover .program-explorer-title {
-  color: var(--program-red);
+.program-explorer-trigger:hover .program-explorer-toggle {
+  border-color: var(--program-saffron);
 }
 
 /* =========================================
@@ -185,15 +222,19 @@
   padding: 0 48px 30px 56px;
 }
 
+/* Subtitle uses light saffron */
+
 .program-explorer-subtitle {
   display: block;
   margin-bottom: 13px;
 
-  color: var(--program-red);
+  color: var(--program-light-saffron) !important;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.3px;
 }
+
+/* Description */
 
 .program-explorer-details-inner p {
   margin: 0;
@@ -202,6 +243,8 @@
   font-size: 14px;
   line-height: 1.8;
 }
+
+/* Explore link */
 
 .program-explorer-link {
   display: inline-flex;
@@ -216,7 +259,7 @@
   font-weight: 800;
   text-decoration: none;
 
-  border-bottom: 1px solid var(--program-red);
+  border-bottom: 1px solid var(--program-saffron);
 
   transition:
     color 0.3s ease,
@@ -224,8 +267,11 @@
 }
 
 .program-explorer-link svg {
-  color: var(--program-red);
-  transition: transform 0.3s ease;
+  color: var(--program-saffron);
+
+  transition:
+    transform 0.35s ease,
+    color 0.3s ease;
 }
 
 .program-explorer-link:hover {
@@ -235,10 +281,11 @@
 
 .program-explorer-link:hover svg {
   transform: translate(3px, -3px);
+  color: var(--program-red);
 }
 
 /* =========================================
-   SMALL FOOTNOTE
+   FOOTNOTE
 ========================================= */
 
 .program-explorer-footnote {
@@ -257,7 +304,9 @@
 .program-explorer-footnote-line {
   width: 25px;
   height: 2px;
-  background: var(--program-red);
+  background: var(--program-orange);
+  transform-origin: left;
+  animation: programEyebrowLine 1s ease both;
 }
 
 /* =========================================
@@ -292,7 +341,18 @@
   display: block;
   object-fit: cover;
   object-position: center;
+
+  transition:
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s ease;
 }
+
+.program-explorer-image:hover img {
+  transform: scale(1.035);
+  filter: saturate(1.05);
+}
+
+/* Image shade */
 
 .program-explorer-image-shade {
   position: absolute;
@@ -301,9 +361,13 @@
   background: linear-gradient(
     180deg,
     rgba(20, 15, 10, 0.02) 40%,
-    rgba(20, 15, 10, 0.42) 100%
+    rgba(20, 15, 10, 0.48) 100%
   );
+
+  pointer-events: none;
 }
+
+/* Image caption */
 
 .program-explorer-image-caption {
   position: absolute;
@@ -322,6 +386,8 @@
   letter-spacing: 1.5px;
 }
 
+/* Image accent fixed to saffron */
+
 .program-explorer-image-accent {
   position: absolute;
   z-index: -1;
@@ -331,14 +397,39 @@
   width: 45%;
   height: 45%;
 
-  background: var(--program-red);
+  background: var(--program-saffron) !important;
   opacity: 0.9;
+
+  transition:
+    transform 0.6s ease,
+    opacity 0.4s ease;
 }
 
-/* Hidden on desktop, shown on mobile */
+.program-explorer-visual:hover .program-explorer-image-accent {
+  transform: translate(-7px, -7px);
+  opacity: 1;
+}
+
+/* Hidden on desktop */
 
 .program-explorer-mobile-image {
   display: none;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes programEyebrowLine {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
 }
 
 /* =========================================
@@ -409,7 +500,7 @@
     display: block;
   }
 
-  /* No sticky image on mobile */
+  /* Disable sticky image on mobile */
 
   .program-explorer-visual {
     display: none;
@@ -450,6 +541,12 @@
     height: 100%;
     display: block;
     object-fit: cover;
+
+    transition: transform 0.8s ease;
+  }
+
+  .program-explorer-mobile-image:hover img {
+    transform: scale(1.04);
   }
 
   .program-explorer-footnote {
@@ -459,7 +556,9 @@
   }
 }
 
-/* Small phones */
+/* =========================================
+   SMALL PHONES
+========================================= */
 
 @media (max-width: 380px) {
   .program-explorer-container {
@@ -480,7 +579,9 @@
   }
 }
 
-/* Reduced motion accessibility */
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .program-explorer *,
@@ -488,5 +589,6 @@
   .program-explorer *::after {
     animation: none !important;
     transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
