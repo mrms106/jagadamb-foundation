@@ -8,6 +8,22 @@ const nextConfig = {
         hostname: "res.cloudinary.com",
         pathname: "/dabeszxyj/**",
       },
+       {
+        protocol: "https",
+        hostname: "encrypted-tbn0.gstatic.com",
+      },
+      {
+        protocol: "https",
+        hostname: "www.sahyogcare4u.org",
+      },
+      {
+        protocol: "https",
+        hostname: "give.do",
+      },
+      {
+        protocol: "https",
+        hostname: "khushii.org",
+      },
     ],
   },
   experimental: {
