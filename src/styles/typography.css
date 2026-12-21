@@ -1,0 +1,35 @@
+
+:root {
+  /* Font Family */
+  --font-body: var(--font-mukta), sans-serif;
+  --font-heading: var(--font-mukta), sans-serif;
+
+  /* Font Sizes */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+
+  --heading-sm: 24px;
+  --heading-md: 32px;
+  --heading-lg: 42px;
+  --heading-xl: 56px;
+
+  /* Font Weights */
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+
+  /* Line Heights */
+  --line-tight: 1.2;
+  --line-normal: 1.5;
+  --line-relaxed: 1.8;
+
+  /* Letter Spacing */
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+}

@@ -1,0 +1,56 @@
+
+:root {
+  /* Main Theme */
+  --color-primary: var(--green-800);
+  --color-primary-dark: var(--green-900);
+  --color-primary-light: var(--green-600);
+
+  --color-accent: var(--saffron-600);
+  --color-accent-light: var(--saffron-300);
+  --color-accent-dark: var(--saffron-700);
+
+  /* Backgrounds */
+  --color-background: var(--neutral-50);
+  --color-background-soft: var(--neutral-100);
+  --color-background-white: var(--white);
+
+  --color-background-dark: var(--green-900);
+
+  /* Typography */
+  --color-heading: var(--neutral-950);
+  --color-text: var(--neutral-700);
+  --color-text-light: var(--neutral-500);
+  --color-text-white: var(--white);
+
+  /* Borders */
+  --color-border: var(--neutral-200);
+  --color-border-dark: var(--neutral-300);
+
+  /* Buttons */
+  --button-primary-bg: var(--color-primary);
+  --button-primary-text: var(--white);
+
+  --button-accent-bg: var(--color-accent);
+  --button-accent-text: var(--white);
+
+  /* Cards */
+  --card-background: var(--white);
+  --card-border: var(--color-border);
+
+  /* Effects */
+  --shadow-soft: 0 10px 40px rgba(29, 43, 35, 0.06);
+  --shadow-medium: 0 15px 45px rgba(29, 43, 35, 0.10);
+  --shadow-hover: 0 20px 60px rgba(29, 43, 35, 0.12);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --radius-pill: 100px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}

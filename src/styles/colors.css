@@ -1,0 +1,33 @@
+
+:root {
+  /* Primary Brand */
+  --green-900: #183528;
+  --green-800: #244638;
+  --green-700: #315844;
+  --green-600: #527361;
+  --green-100: #e6eee8;
+
+  /* Accent Brand */
+  --saffron-700: #b95b43;
+  --saffron-600: #d77a35;
+  --saffron-500: #e69a4e;
+  --saffron-300: #f0b56d;
+  --saffron-100: #fff0dc;
+
+  /* Neutral Colors */
+  --neutral-950: #1d2b23;
+  --neutral-800: #343d35;
+  --neutral-700: #50594f;
+  --neutral-500: #7c8278;
+  --neutral-300: #d8d7ce;
+  --neutral-200: #e4e1d8;
+  --neutral-100: #efede5;
+  --neutral-50: #f8f6f0;
+  --white: #ffffff;
+
+  /* Status Colors */
+  --success: #36764d;
+  --warning: #d18a28;
+  --error: #c74343;
+  --info: #4778a5;
+}

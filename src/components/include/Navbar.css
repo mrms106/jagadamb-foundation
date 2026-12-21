@@ -1,0 +1,814 @@
+
+/* =========================================
+   JAGADAMB FOUNDATION - PREMIUM NAVBAR
+   Logo palette: Saffron / Golden Yellow / Red
+========================================= */
+
+.site-header {
+  --brand-orange: #f26322;
+  --brand-saffron: #ffb51b;
+  --brand-red: #e91c2b;
+  --brand-red-dark: #c81020;
+  --brand-cream: #fffaf5;
+  --brand-ink: #282321;
+  --brand-muted: #756a63;
+  --brand-border: #f1e6dc;
+
+  --header-height: 88px;
+
+  position: sticky;
+  top: 0;
+  z-index: 500;
+
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid var(--brand-border);
+
+  transition: box-shadow 0.3s ease;
+}
+
+.site-header.scrolled {
+  --header-height: 74px;
+
+  box-shadow: 0 6px 25px rgba(100, 35, 15, 0.09);
+}
+
+/* Reset */
+
+.site-header ul,
+.social-rail ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-header a {
+  text-decoration: none;
+}
+
+.site-header :focus-visible,
+.social-rail a:focus-visible {
+  outline: 3px solid var(--brand-saffron);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   NAVBAR LAYOUT
+========================================= */
+
+.navbar {
+  max-width: 1440px;
+  height: var(--header-height);
+
+  margin: 0 auto;
+  padding: 0 clamp(18px, 3.5vw, 48px);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  transition: height 0.3s ease;
+}
+
+/* =========================================
+   BRAND / LOGO
+========================================= */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+  flex-shrink: 0;
+
+  animation: brandReveal 0.7s ease both;
+}
+
+.brand-logo {
+  width: auto;
+  height: calc(var(--header-height) - 4px);
+  max-width: 145px;
+
+  object-fit: contain;
+  mix-blend-mode: multiply;
+
+  transition:
+    height 0.3s ease,
+    transform 0.3s ease;
+}
+
+.brand:hover .brand-logo {
+  transform: scale(1.035);
+}
+
+.brand-text {
+  display: block;
+}
+
+.brand-name {
+  display: block;
+
+  color: var(--brand-ink);
+
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.5px;
+
+  transition: color 0.25s ease;
+}
+
+.brand:hover .brand-name {
+  color: var(--brand-ink);
+}
+
+.brand-tagline {
+  display: block;
+  margin-top: 6px;
+
+  color: var(--brand-muted);
+
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.brand-tagline i {
+  color: var(--brand-orange);
+  font-style: normal;
+  margin: 0 3px;
+}
+
+/* =========================================
+   DESKTOP NAVIGATION
+========================================= */
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.1vw, 30px);
+}
+
+.nav-list > li {
+  position: relative;
+  animation: navReveal 0.55s ease both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+.nav-link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 12px 0;
+
+  border: 0;
+  background: none;
+
+  color: var(--brand-ink);
+
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition: color 0.25s ease;
+}
+
+/* Saffron underline animation */
+
+.nav-link::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    var(--brand-orange),
+    var(--brand-saffron)
+  );
+
+  border-radius: 5px;
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--brand-ink);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.chevron {
+  font-size: 14px;
+  flex-shrink: 0;
+
+  transition: transform 0.3s ease;
+}
+
+.expanded .chevron {
+  transform: rotate(180deg);
+}
+
+/* =========================================
+   DROPDOWN MENU
+========================================= */
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: -16px;
+
+  min-width: 245px;
+
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease,
+    transform 0.25s ease;
+}
+
+.dropdown > ul {
+  padding: 9px;
+
+  background: #ffffff;
+
+  border-top: 3px solid var(--brand-orange);
+  border-radius: 0 0 12px 12px;
+
+  box-shadow: 0 18px 40px rgba(80, 30, 15, 0.12);
+}
+
+.dropdown a {
+  display: block;
+  padding: 11px 13px;
+
+  color: var(--brand-ink);
+
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+
+  border-radius: 7px;
+
+  transition:
+    background 0.25s ease,
+    padding 0.25s ease;
+}
+
+.dropdown a:hover,
+.dropdown a.dropdown-active {
+  background: #fff5e9;
+  color: var(--brand-ink);
+}
+
+.dropdown a:hover {
+  padding-left: 19px;
+}
+
+/* =========================================
+   SOCIAL ICON RAIL
+   Fixed on right side on ALL screen sizes
+========================================= */
+
+.social-rail {
+  position: fixed;
+  right: 0;
+  top: 48%;
+
+  z-index: 460;
+
+  display: flex;
+  flex-direction: column;
+
+  transform: translateY(-50%);
+
+  overflow: hidden;
+
+  border-radius: 11px 0 0 11px;
+
+  box-shadow: -4px 5px 20px rgba(40, 20, 10, 0.15);
+
+  animation: socialReveal 0.8s 0.5s ease both;
+}
+
+.social-rail ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.social-rail li {
+  display: flex;
+}
+
+/* Icon tabs */
+
+.social-rail .social-link {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 50px;
+
+  border-radius: 0;
+
+  color: #ffffff;
+  font-size: 21px;
+
+  transition:
+    width 0.3s ease,
+    filter 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Facebook */
+
+.social-rail .social-link.facebook {
+  background: #4267b2;
+}
+
+/* LinkedIn */
+
+.social-rail .social-link.linkedin {
+  background: #0077b5;
+}
+
+/* Instagram */
+
+.social-rail .social-link.instagram {
+  background: linear-gradient(
+    145deg,
+    #feda75 0%,
+    #fa7e1e 25%,
+    #d62976 55%,
+    #962fbf 80%,
+    #4f5bd5 100%
+  );
+}
+
+/* YouTube */
+
+.social-rail .social-link.youtube {
+  background: #ff0000;
+}
+
+/* Rail hover */
+
+.social-rail .social-link:hover {
+  width: 58px;
+  filter: brightness(1.08);
+}
+
+.social-rail .social-link svg {
+  transition: transform 0.3s ease;
+}
+
+.social-rail .social-link:hover svg {
+  transform: scale(1.12);
+}
+
+/* =========================================
+   MOBILE MENU BUTTON
+========================================= */
+
+.menu-toggle {
+  display: none;
+
+  width: 43px;
+  height: 43px;
+
+  place-items: center;
+
+  border: 1px solid #f0e2d6;
+  border-radius: 10px;
+
+  background: #fff7ed;
+  color: var(--brand-ink);
+
+  font-size: 25px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.menu-toggle:hover {
+  background: #ffedd5;
+  transform: scale(1.04);
+}
+
+/* =========================================
+   MOBILE SOCIAL SECTION
+========================================= */
+
+.mobile-social-area {
+  display: none;
+}
+
+.menu-social {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.menu-social .social-link {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: 50%;
+
+  background: #fff7ed;
+  border: 1px solid var(--brand-border);
+
+  font-size: 19px;
+}
+
+/* =========================================
+   BACKDROP
+========================================= */
+
+.menu-backdrop {
+  display: none;
+}
+
+/* =========================================
+   DESKTOP DROPDOWN INTERACTION
+========================================= */
+
+@media (min-width: 1151px) {
+  .has-dropdown:hover > .dropdown,
+  .has-dropdown:focus-within > .dropdown {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .has-dropdown:hover .chevron {
+    transform: rotate(180deg);
+  }
+}
+
+/* =========================================
+   TABLET / MOBILE
+========================================= */
+
+@media (max-width: 1150px) {
+  .site-header {
+    --header-height: 74px;
+  }
+
+  .site-header.scrolled {
+    --header-height: 66px;
+  }
+
+  .navbar {
+    padding: 0 22px;
+  }
+
+  .brand-logo {
+    max-width: 125px;
+  }
+
+  .brand-name {
+    font-size: 22px;
+  }
+
+  .menu-toggle {
+    display: grid;
+    flex-shrink: 0;
+  }
+
+  /* Slide-in navigation */
+
+  .nav-menu {
+    position: fixed;
+
+    top: var(--header-height);
+    right: 0;
+    bottom: 0;
+
+    width: min(100%, 390px);
+
+    padding: 16px 25px calc(30px + env(safe-area-inset-bottom));
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background: #ffffff;
+
+    box-shadow: -12px 16px 35px rgba(80, 30, 15, 0.12);
+
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateX(105%);
+
+    transition:
+      transform 0.35s ease,
+      visibility 0.35s ease;
+  }
+
+  .nav-menu.open {
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav-list > li {
+    border-bottom: 1px solid var(--brand-border);
+  }
+
+  .nav-menu.open .nav-list > li {
+    animation: navSlideIn 0.4s calc(var(--i) * 45ms) both;
+  }
+
+  .nav-link {
+    width: 100%;
+    justify-content: space-between;
+
+    padding: 16px 0;
+
+    font-size: 16px;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  /* Accordion dropdown */
+
+  .dropdown {
+    position: static;
+
+    min-width: 0;
+
+    display: grid;
+    grid-template-rows: 0fr;
+
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+
+    transform: none;
+
+    transition: grid-template-rows 0.3s ease;
+  }
+
+  .dropdown > ul {
+    min-height: 0;
+    overflow: hidden;
+
+    padding: 0 0 0 12px;
+
+    border: 0;
+    border-radius: 0;
+
+    box-shadow: none;
+  }
+
+  .expanded .dropdown {
+    grid-template-rows: 1fr;
+  }
+
+  .dropdown a {
+    padding: 12px 14px;
+  }
+
+  /* Menu social area */
+
+  .mobile-social-area {
+    display: block;
+
+    margin-top: 28px;
+    padding: 22px 0 10px;
+
+    border-top: 1px solid var(--brand-border);
+  }
+
+  .mobile-social-area > p {
+    margin: 0 0 14px;
+
+    color: var(--brand-ink);
+
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Mobile backdrop */
+
+  .menu-backdrop {
+    display: block;
+
+    position: fixed;
+    inset: var(--header-height) 0 0;
+
+    z-index: 420;
+
+    width: 100%;
+    height: calc(100dvh - var(--header-height));
+
+    border: 0;
+
+    background: rgba(35, 15, 10, 0.35);
+    backdrop-filter: blur(2px);
+  }
+
+  /* Keep social rail visible on mobile */
+
+  .social-rail {
+    display: flex;
+    right: 0;
+    top: 50%;
+
+    z-index: 460;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .site-header {
+    --header-height: 68px;
+  }
+
+  .site-header.scrolled {
+    --header-height: 62px;
+  }
+
+  .navbar {
+    padding: 0 14px;
+    gap: 12px;
+  }
+
+  .brand {
+    gap: 9px;
+  }
+
+  .brand-logo {
+    max-width: 82px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+    line-height: 1.1;
+  }
+
+  .brand-tagline {
+    display: none;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+    font-size: 23px;
+  }
+
+  .nav-menu {
+    width: min(100%, 350px);
+    padding: 12px 20px calc(25px + env(safe-area-inset-bottom));
+  }
+
+  .nav-link {
+    padding: 15px 0;
+    font-size: 15px;
+  }
+
+  /* Narrower tabs for mobile */
+
+  .social-rail .social-link {
+    width: 38px;
+    height: 42px;
+    font-size: 18px;
+  }
+
+  .social-rail .social-link:hover {
+    width: 42px;
+  }
+
+  .mobile-social-area {
+    margin-top: 24px;
+    padding-top: 20px;
+  }
+
+  .menu-social {
+    gap: 12px;
+  }
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes brandReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes navReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes socialReveal {
+  from {
+    opacity: 0;
+    transform: translate(20px, -50%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+@keyframes navSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header *,
+  .social-rail *,
+  .menu-backdrop {
+    transition: none !important;
+    animation: none !important;
+  }
+}
