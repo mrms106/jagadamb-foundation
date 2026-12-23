@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import Image from "next/image";
 
@@ -12,7 +11,7 @@ import {
   FaMapMarkerAlt,
 } from "react-icons/fa";
 
-import { FiArrowUpRight } from "react-icons/fi";
+import { FiArrowUpRight, FiArrowRight } from "react-icons/fi";
 
 import "./Footer.css";
 
@@ -45,15 +44,13 @@ export default function Footer() {
 
   return (
     <footer className="site-footer">
-      <div className="footer-top-border" />
 
       <div className="footer-container">
 
-        {/* Main footer content */}
-        <div className="footer-main-grid">
+        {/* Brand & Map Top Area */}
+        <div className="footer-intro">
 
-          {/* Foundation brand */}
-          <div className="footer-brand-block">
+          <div className="footer-brand-area">
             <Link href="/" className="footer-brand">
               <Image
                 src="https://res.cloudinary.com/dabeszxyj/image/upload/v1797839043/jagdamb_pratishatan_logo_jeaqrg.jpg"
@@ -76,6 +73,84 @@ export default function Footer() {
               initiatives that contribute to stronger and more
               inclusive communities.
             </p>
+          </div>
+
+          <div className="footer-location-area">
+            <div>
+              <span className="footer-location-label">
+                CONNECT WITH US
+              </span>
+
+              <h3>
+                Together, we can
+                <br />
+                <span>make a difference.</span>
+              </h3>
+
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Jagadamb+Foundation"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-location-button"
+              >
+                Find Our Location
+                <span>
+                  <FiArrowRight />
+                </span>
+              </a>
+            </div>
+
+            <div className="footer-map-frame">
+              <iframe
+                title="Jagadamb Foundation location on Google Maps"
+                src="https://maps.google.com/maps?q=Jagadamb%20Foundation&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+          </div>
+
+        </div>
+
+        <div className="footer-divider" />
+
+        {/* Four Column Navigation */}
+        <div className="footer-main-grid">
+
+          {/* Navigation */}
+          <div className="footer-link-block">
+            <h3 className="footer-heading">Navigation</h3>
+
+            <ul>
+              {quickLinks.map(([label, href]) => (
+                <li key={href}>
+                  <Link href={href}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Programs */}
+          <div className="footer-link-block">
+            <h3 className="footer-heading">Our Initiatives</h3>
+
+            <ul>
+              {programs.map(([label, href]) => (
+                <li key={href}>
+                  <Link href={href}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Social Connect */}
+          <div className="footer-social-block">
+            <h3 className="footer-heading">Social Connect</h3>
+
+            <p className="footer-social-description">
+              Follow our journey and stay connected with our work.
+            </p>
 
             <div className="footer-socials">
               {socials.map(({ name, href, Icon }) => (
@@ -93,118 +168,41 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick navigation */}
-          <div className="footer-link-block">
-            <h3 className="footer-heading">Quick Links</h3>
+          {/* Contact */}
+          <div className="footer-contact-block">
+            <h3 className="footer-heading">Contact Us</h3>
 
-            <ul>
-              {quickLinks.map(([label, href]) => (
-                <li key={href}>
-                  <Link href={href}>
-                    <FiArrowUpRight />
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <a href="tel:+919876543210" className="footer-contact-link">
+              <FaPhoneAlt />
+              <span>+91 98765 43210</span>
+            </a>
 
-          {/* Programs */}
-          <div className="footer-link-block">
-            <h3 className="footer-heading">Our Initiatives</h3>
-
-            <ul>
-              {programs.map(([label, href]) => (
-                <li key={href}>
-                  <Link href={href}>
-                    <FiArrowUpRight />
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Map */}
-          <div className="footer-map-block">
-            <h3 className="footer-heading">Find Us</h3>
-
-            <p className="footer-map-description">
-              Connect with Jagadamb Foundation and explore our location.
-            </p>
-
-            <div className="footer-map-frame">
-              <iframe
-                title="Jagadamb Foundation location on Google Maps"
-                src="https://maps.google.com/maps?q=Jagadamb%20Foundation&t=&z=13&ie=UTF8&iwloc=&output=embed"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            </div>
+            <a
+              href="mailto:info@jagadambfoundation.org"
+              className="footer-contact-link"
+            >
+              <FaEnvelope />
+              <span>info@jagadambfoundation.org</span>
+            </a>
 
             <a
               href="https://www.google.com/maps/search/?api=1&query=Jagadamb+Foundation"
               target="_blank"
               rel="noopener noreferrer"
-              className="footer-directions-link"
+              className="footer-contact-link"
             >
-              View Directions
-              <FiArrowUpRight />
+              <FaMapMarkerAlt />
+              <span>Jagadamb Foundation</span>
             </a>
           </div>
+
         </div>
 
-        {/* Contact row */}
-        <div className="footer-contact-row">
+        <div className="footer-divider footer-bottom-divider" />
 
-          <a href="tel:+919876543210" className="footer-contact-item">
-            <span className="footer-contact-icon">
-              <FaPhoneAlt />
-            </span>
+        {/* Bottom Bar */}
+        <div className="footer-bottom">
 
-            <span>
-              <small>Call Us</small>
-              <strong>+91 98765 43210</strong>
-            </span>
-          </a>
-
-          <a
-            href="mailto:info@jagadambfoundation.org"
-            className="footer-contact-item"
-          >
-            <span className="footer-contact-icon">
-              <FaEnvelope />
-            </span>
-
-            <span>
-              <small>Email Us</small>
-              <strong>info@jagadambfoundation.org</strong>
-            </span>
-          </a>
-
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=Jagadamb+Foundation"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="footer-contact-item"
-          >
-            <span className="footer-contact-icon">
-              <FaMapMarkerAlt />
-            </span>
-
-            <span>
-              <small>Location</small>
-              <strong>Jagadamb Foundation</strong>
-            </span>
-          </a>
-        </div>
-
-      </div>
-
-      {/* Copyright bar */}
-      <div className="footer-bottom">
-        <div className="footer-bottom-inner">
           <p>
             © {year} Jagadamb Foundation. All rights reserved.
           </p>
@@ -212,14 +210,19 @@ export default function Footer() {
           <div className="footer-legal-links">
             <Link href="/privacy-policy">Privacy Policy</Link>
             <span />
-            <Link href="/terms-and-conditions">Terms & Conditions</Link>
+            <Link href="/terms-and-conditions">
+              Terms & Conditions
+            </Link>
           </div>
 
           <p className="footer-credit">
             Education <span>·</span> Empowerment <span>·</span> Social Development
           </p>
+
         </div>
+
       </div>
+
     </footer>
   );
 }
