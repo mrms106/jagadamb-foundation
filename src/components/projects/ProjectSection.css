@@ -1,0 +1,93 @@
+.project {
+  padding: clamp(60px, 7vw, 100px) 0;
+  scroll-margin-top: 30px;
+}
+
+.project:nth-of-type(odd) {
+  background: var(--white);
+}
+
+.project-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px clamp(30px, 6vw, 90px);
+  margin-bottom: 44px;
+}
+
+.project-tagline {
+  margin-top: 8px;
+  color: var(--link);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.project-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 44px;
+  margin-top: 22px;
+}
+
+.project-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.project-stats dd {
+  color: var(--link);
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 26px;
+}
+
+.project-photos > :only-child {
+  max-width: 760px;
+}
+
+/* The middle photo of three sits lower, so the row is not a plain grid */
+
+@media (min-width: 1001px) {
+  .project-photos > :nth-child(2):not(:last-child) {
+    margin-top: 48px;
+  }
+}
+
+.project-photos .photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+}
+
+.project-photos figcaption {
+  margin-top: 10px;
+}
+
+.project-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(26px, 4vw, 44px);
+  background: var(--cream);
+  border-radius: 4px 48px 4px 4px;
+}
+
+.project-empty p {
+  color: var(--ink);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .project-head {
+    grid-template-columns: 1fr;
+  }
+}

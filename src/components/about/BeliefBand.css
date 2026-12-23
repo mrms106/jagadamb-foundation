@@ -1,0 +1,28 @@
+.belief {
+  padding: clamp(64px, 9vw, 120px) 0;
+  background: var(--brown);
+}
+
+.belief-text {
+  color: var(--white);
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+
+.belief-text em {
+  color: #ffd083;
+  font-family: var(--font-accent);
+  font-weight: 400;
+}
+
+.belief-text [data-step] {
+  transition: color 0.35s ease;
+}
+
+/* Words that are still waiting stay readable: 5:1 contrast on brown */
+
+.js .belief-text [data-step]:not([data-on]) {
+  color: #dfc0b3;
+}

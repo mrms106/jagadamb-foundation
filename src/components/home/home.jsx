@@ -1,22 +1,24 @@
-import Heroslider from "./heroslider/heroslider"
-import HeroHighlights from "./heroslider/HeroHighlights"
-import Challenges from "./challenge/ChallengeSection"
-import WhatweDO from "./whatwedo/WhatWeDo"
-import Ourprograms from "./programs/OurPrograms"
-import OurImapact from "./impact/OurImpact"
-import StoriesOfHope from "./stories/StoriesOfHope"
-import JoinMovement from "./join/JoinMovement"
+import PageMain from "@/components/layout/PageMain";
+import HeroSlider from "./hero/HeroSlider";
+import HeroHighlights from "./hero/HeroHighlights";
+import ChallengeSection from "./challenge/ChallengeSection";
+import WhatWeDo from "./whatwedo/WhatWeDo";
+import OurPrograms from "./programs/OurPrograms";
+import OurImpact from "./impact/OurImpact";
+import FromTheField from "./field/FromTheField";
+import JoinMovement from "./join/JoinMovement";
+
 export default function Home() {
   return (
-    <main id="main-content" className="home">
-        <Heroslider />
-        <HeroHighlights />
-        <Challenges />
-        <WhatweDO />
-        <Ourprograms />
-        <OurImapact />
-        <StoriesOfHope />
-        <JoinMovement />
-    </main>
+    <PageMain className="home">
+      <HeroSlider />
+      <HeroHighlights />
+      <ChallengeSection />
+      <WhatWeDo />
+      <OurPrograms />
+      <OurImpact />
+      <FromTheField />
+      <JoinMovement />
+    </PageMain>
   );
 }

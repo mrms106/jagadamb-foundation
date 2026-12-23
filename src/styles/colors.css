@@ -1,33 +1,32 @@
+/* The one set of colours for the whole site.
+   Every text colour here has at least 5:1 contrast on white, paper, cream and
+   saffron-soft, so any of them can be used on any light background. */
 
 :root {
-  /* Primary Brand */
-  --green-900: #183528;
-  --green-800: #244638;
-  --green-700: #315844;
-  --green-600: #527361;
-  --green-100: #e6eee8;
+  /* Text */
+  --ink: #25231f; /* headings */
+  --body: #575248; /* paragraphs */
+  --highlight: #c5161d; /* the highlighted words in headings */
+  --link: #ad3d0b; /* links, labels, numbers, main buttons */
+  --link-dark: #872d05; /* the same, on hover */
 
-  /* Accent Brand */
-  --saffron-700: #b95b43;
-  --saffron-600: #d77a35;
-  --saffron-500: #e69a4e;
-  --saffron-300: #f0b56d;
-  --saffron-100: #fff0dc;
+  /* Logo colours: for shapes and lines only, never for small text */
+  --saffron: #f7941d;
+  --sun: #fbae1c;
+  --flag: #f26522;
 
-  /* Neutral Colors */
-  --neutral-950: #1d2b23;
-  --neutral-800: #343d35;
-  --neutral-700: #50594f;
-  --neutral-500: #7c8278;
-  --neutral-300: #d8d7ce;
-  --neutral-200: #e4e1d8;
-  --neutral-100: #efede5;
-  --neutral-50: #f8f6f0;
+  /* Green: leaves and the growing line */
+  --green: #3f6b2f;
+  --leaf: #6f9a45;
+
+  /* Backgrounds */
   --white: #ffffff;
+  --paper: #f7f6f1;
+  --cream: #f9efd3;
+  --ivory: #fffaf4;
+  --saffron-soft: #ffecd2;
+  --brown: #873a1e;
 
-  /* Status Colors */
-  --success: #36764d;
-  --warning: #d18a28;
-  --error: #c74343;
-  --info: #4778a5;
+  --line: rgba(35, 31, 25, 0.16);
+  --shadow: 0 18px 50px rgba(70, 30, 10, 0.12);
 }

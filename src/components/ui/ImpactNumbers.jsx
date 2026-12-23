@@ -1,28 +1,35 @@
-import CountUp from "./CountUp";
-import Reveal from "./Reveal";
-import { impactStats, livesSupported } from "@/lib/site";
-import "./pages.css";
+import CountUp from "@/components/motion/CountUp";
+import InView from "@/components/motion/InView";
+import { impactStats, livesSupported } from "@/content/site";
+import "./ImpactNumbers.css";
 
+/** All impact numbers, counted up once. */
 export default function ImpactNumbers() {
   return (
     <>
-      <div className="stats-grid">
+      <ul className="stats">
         {impactStats.map((stat, index) => (
-          <Reveal key={stat.label} className="stat" delay={(index % 3) * 90}>
+          <InView
+            as="li"
+            effect="rule"
+            key={stat.label}
+            className="stat"
+            delay={(index % 3) * 120}
+          >
             <span className="stat-value">
               <CountUp value={stat.value} />+
             </span>
             <span className="stat-label">{stat.label}</span>
             <span className="stat-area">{stat.area}</span>
-          </Reveal>
+          </InView>
         ))}
-      </div>
-      <Reveal className="stat-wide">
+      </ul>
+      <p className="stat-wide">
         <span className="stat-value">
           <CountUp value={livesSupported.value} />+
         </span>
         <span className="stat-label">{livesSupported.label}</span>
-      </Reveal>
+      </p>
     </>
   );
 }

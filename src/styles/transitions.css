@@ -1,0 +1,40 @@
+/* Change between pages: the old page fades, the new one rises into place.
+   The header keeps its own layer, so it stays still. */
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  z-index: 10;
+}
+
+::view-transition-old(.page-leave) {
+  animation: pageFade 0.16s ease-out reverse both;
+}
+
+::view-transition-new(.page-enter) {
+  animation:
+    pageFade 0.26s 0.12s ease-out both,
+    pageRise 0.5s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pageRise {
+  from {
+    transform: translateY(22px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

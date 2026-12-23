@@ -1,0 +1,55 @@
+.project-nav {
+  position: sticky;
+  top: 73px;
+  z-index: 20;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.project-nav ul {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.project-nav a {
+  position: relative;
+  display: block;
+  padding: 14px 0;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.project-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--saffron);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.project-nav a:hover::after {
+  transform: none;
+}
+
+.project-nav a:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (max-width: 1150px) {
+  .project-nav {
+    top: 65px;
+  }
+}
+
+@media (max-width: 600px) {
+  .project-nav {
+    top: 61px;
+  }
+}

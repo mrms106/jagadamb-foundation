@@ -1,0 +1,404 @@
+/* =========================================
+   HEADER
+   The header keeps its full height in the page but sticks 14px above the top
+   edge. It therefore shrinks exactly as fast as the visitor scrolls, and
+   nothing below it jumps.
+========================================= */
+
+.site-header {
+  --bar: 88px;
+  --shrink: 14px;
+  --shown: var(--bar);
+
+  position: sticky;
+  top: calc(var(--shrink) * -1);
+  z-index: 500;
+  height: var(--bar);
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow: 0 6px 25px rgba(100, 35, 15, 0.12);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.site-header.scrolled {
+  --shown: calc(var(--bar) - var(--shrink));
+}
+
+.site-header.scrolled::after {
+  opacity: 1;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1440px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 3.5vw, 48px);
+}
+
+/* Contents move down by half the shrink to stay centred in what is visible */
+
+.brand,
+.nav-list,
+.menu-toggle {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scrolled :is(.navbar > .brand, .menu-toggle) {
+  transform: translateY(calc(var(--shrink) / 2));
+}
+
+/* Brand, also used in the footer */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scrolled .brand-logo {
+  transform: scale(0.85);
+}
+
+.brand-text,
+.brand-tagline {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.brand-text {
+  transform-origin: 0 50%;
+}
+
+@media (min-width: 601px) {
+  .scrolled .brand-text {
+    transform: translateY(9px) scale(0.94);
+  }
+
+  .scrolled .brand-tagline {
+    opacity: 0;
+  }
+}
+
+.brand-name {
+  display: block;
+  color: var(--ink);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.brand-tagline {
+  display: block;
+  margin-top: 5px;
+  color: var(--body);
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Links */
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.1vw, 32px);
+}
+
+.nav-list > li {
+  position: relative;
+}
+
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 3px;
+  background: var(--saffron);
+  border-radius: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: none;
+}
+
+.chevron {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.expanded .chevron {
+  transform: rotate(180deg);
+}
+
+.dropdown a {
+  display: block;
+  padding: 10px 14px;
+  color: var(--ink);
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.dropdown a:hover {
+  background: var(--saffron-soft);
+}
+
+.menu-toggle,
+.menu-backdrop,
+.menu-social {
+  display: none;
+}
+
+/* Large screens */
+
+@media (min-width: 1151px) {
+  .scrolled .nav-list {
+    transform: translateY(calc(var(--shrink) / 2));
+  }
+
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: -16px;
+    min-width: 235px;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, visibility 0.2s, transform 0.25s ease;
+  }
+
+  .dropdown > ul {
+    padding: 8px;
+    background: var(--white);
+    border-radius: 4px 28px 4px 4px;
+    box-shadow: var(--shadow);
+  }
+
+  .has-dropdown:hover .dropdown,
+  .expanded .dropdown {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Phones and tablets: menu slides in from the right */
+
+@media (max-width: 1150px) {
+  .site-header {
+    --bar: 76px;
+    --shrink: 10px;
+  }
+
+  .navbar {
+    padding: 0 22px;
+  }
+
+  .navbar .brand-logo {
+    width: 72px;
+    height: 72px;
+  }
+
+  .brand-name {
+    font-size: 22px;
+  }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    color: var(--ink);
+    font-size: 25px;
+    background: var(--saffron-soft);
+    border-radius: 50%;
+  }
+
+  .menu-toggle:hover {
+    background: var(--sun);
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: var(--shown);
+    right: 0;
+    bottom: 0;
+    width: min(100%, 390px);
+    padding: 12px 24px calc(28px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--white);
+    visibility: hidden;
+    transform: translateX(102%);
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.35s;
+  }
+
+  .nav-menu.open {
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-list {
+    display: block;
+  }
+
+  .nav-list > li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-link {
+    justify-content: space-between;
+    width: 100%;
+    padding: 15px 0;
+    font-size: 18px;
+  }
+
+  .nav-link::after {
+    right: auto;
+    bottom: 10px;
+    width: 34px;
+  }
+
+  .dropdown {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.3s ease, visibility 0.3s;
+  }
+
+  .dropdown > ul {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .expanded .dropdown {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  .menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 420;
+    display: block;
+    width: 100%;
+    background: rgba(35, 15, 10, 0.45);
+  }
+
+  .menu-social {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    --bar: 70px;
+    --shrink: 8px;
+  }
+
+  .navbar {
+    gap: 12px;
+    padding: 0 5%;
+  }
+
+  .navbar .brand {
+    gap: 9px;
+  }
+
+  .navbar .brand-logo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .navbar .brand-name {
+    font-size: 19px;
+  }
+
+  .navbar .brand-tagline {
+    display: none;
+  }
+}
+
+/* =========================================
+   SOCIAL ICONS
+   Shown only when content/socials.js has real addresses
+========================================= */
+
+.social-link {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: var(--white);
+  font-size: 20px;
+  transition: filter 0.25s ease;
+}
+
+.social-link:hover {
+  filter: brightness(1.12);
+}
+
+.social-link.facebook { background: #4267b2; }
+.social-link.linkedin { background: #0a66a8; }
+.social-link.instagram { background: #c1296a; }
+.social-link.youtube { background: #d60000; }
+
+.menu-social .social-link,
+.footer-socials .social-link {
+  border-radius: 50%;
+}
+
+.social-rail {
+  position: fixed;
+  right: 0;
+  top: 40%;
+  z-index: 460;
+  border-radius: 10px 0 0 10px;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .social-rail {
+    display: none;
+  }
+}

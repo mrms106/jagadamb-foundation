@@ -1,0 +1,54 @@
+.site-loader {
+  display: none;
+}
+
+.show-loader .site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+
+  background: var(--white);
+  pointer-events: none;
+
+  animation: loaderLift 0.5s 0.95s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+/* The whole logo rises over the horizon, like its own sun */
+
+.site-loader-logo {
+  overflow: hidden;
+}
+
+.site-loader-logo img {
+  animation: loaderRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.site-loader-name {
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+@keyframes loaderRise {
+  from {
+    transform: translateY(60%);
+  }
+}
+
+@keyframes loaderLift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .show-loader .site-loader {
+    display: none;
+  }
+}

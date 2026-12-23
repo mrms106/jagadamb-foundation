@@ -1,0 +1,58 @@
+.map-card {
+  min-height: 190px;
+  height: 100%;
+  background: var(--cream);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.map-card iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  border: 0;
+}
+
+.map-card-cover {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  height: 100%;
+  min-height: inherit;
+  padding: 20px;
+  text-align: center;
+}
+
+.map-card-cover svg {
+  color: var(--highlight);
+}
+
+.map-card-cover p {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.map-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+}
+
+.map-card-actions > * {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--link);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.map-card-actions > :hover {
+  color: var(--link-dark);
+  text-decoration-thickness: 2px;
+}

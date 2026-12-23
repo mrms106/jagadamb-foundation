@@ -5,10 +5,11 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Plus, Minus } from "lucide-react";
 import "./OurPrograms.css";
-import sclImage from '@/assets/photos/school-mural.jpg'
-import plantationImage from '@/assets/photos/plantation.jpg'
-import HelthCareImg from './images/healthcare.webp'
-import reliefImg from '@/assets/photos/hearing-aid.jpg'
+import sclImage from '../../../assets/photos/school-mural.jpg'
+import plantationImage from '../../../assets/photos/plantation.jpg'
+import HelthCareImg from '../../../assets/photos/roadside-care.webp'
+import reliefImg from '../../../assets/photos/hearing-aid.jpg'
+import womeimg from '../../../assets/photos/computer-lab.jpg'
 const programs = [
   {
     number: "01",
@@ -49,7 +50,7 @@ const programs = [
     subtitle: "Building confidence and financial independence",
     description:
       "Forming and strengthening Self-Help Groups, with vocational training, livelihood opportunities and entrepreneurship development.",
-    image: "https://images.pexels.com/photos/3869086/pexels-photo-3869086.jpeg?_gl=1*129rrha*_ga*MTAzNzIwNzY4My4xNzk4MDExMDQ4*_ga_8JE65Q40S6*czE3OTgwMTEwNDckbzEkZzEkdDE3OTgwMTExMTQkajU0JGwwJGgw",
+    image: womeimg,
     alt: "Woman working at a sewing machine by a window",
     href: "/projects#women-empowerment",
     color: "#ef0e0e",

@@ -1,0 +1,75 @@
+.steps-photo {
+  aspect-ratio: 1;
+  border-radius: 6px 72px 6px 6px;
+}
+
+.steps {
+  counter-reset: step;
+  margin-top: 28px;
+}
+
+/* Each step is a course of bricks that slides in and locks to the last one */
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 20px 24px 20px 84px;
+  background: var(--cream);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.steps li:nth-child(2) {
+  margin-left: clamp(12px, 2.4vw, 32px);
+  background: #fbe3b4;
+}
+
+.steps li:nth-child(3) {
+  margin-left: clamp(24px, 4.8vw, 64px);
+  background: #fdd38a;
+  border-radius: 0 0 0 6px;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 26px;
+  top: 14px;
+  color: var(--link);
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.steps li:nth-child(3)::before {
+  color: var(--link-dark);
+}
+
+.steps h3 {
+  font-size: 23px;
+}
+
+.steps p {
+  margin-top: 2px;
+  color: #4b463d;
+}
+
+.js .steps li:not([data-on]) {
+  opacity: 0;
+  transform: translateX(-60px);
+}
+
+@media (max-width: 900px) {
+  .steps-photo {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 480px) {
+  .steps li {
+    padding: 18px 16px 18px 62px;
+  }
+
+  .steps li::before {
+    left: 18px;
+  }
+}

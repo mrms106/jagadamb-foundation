@@ -1,0 +1,42 @@
+/* Widths and spacing shared by every page */
+
+.wrap {
+  width: min(1240px, 90%);
+  margin-inline: auto;
+}
+
+.section {
+  padding: clamp(64px, 8vw, 110px) 0;
+}
+
+.section-white {
+  background: var(--white);
+}
+
+.section-cream {
+  background: var(--cream);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 84px);
+}
+
+.text {
+  max-width: 62ch;
+  color: var(--body);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.page-main {
+  position: relative;
+}

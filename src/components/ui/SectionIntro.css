@@ -1,0 +1,17 @@
+.section-intro {
+  max-width: 760px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.section-intro .text {
+  margin-top: 14px;
+}
+
+.section-intro-center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-intro-center .text {
+  margin-inline: auto;
+}

@@ -1,455 +1,55 @@
-
-/* =========================================
-   JAGADAMB FOUNDATION
-   THE CHALLENGE SECTION
-   Premium Editorial Layout
-========================================= */
-
-.challenge-section {
-  --challenge-orange: #e65c17;
-  --challenge-orange-light: #f2ad42;
-  --challenge-green: #79a943;
-  --challenge-black: #181713;
-  --challenge-muted: #686761;
-  --challenge-bg: #f8f7f2;
-  --challenge-white: #ffffff;
-
-  position: relative;
-  width: 100%;
-  padding: 85px 0 100px;
-
-  background: var(--challenge-bg);
-  overflow: clip;
-}
-
-.challenge-container {
-  width: min(1320px, 91%);
-  margin: 0 auto;
-}
-
-/* =========================================
-   SECTION HEADER
-========================================= */
-
-.challenge-header {
-  max-width: 900px;
-  margin: 0 auto 58px;
-  text-align: center;
-}
-
-.challenge-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 9px 20px;
-  margin-bottom: 23px;
-
-  border-radius: 30px;
-
-  background: linear-gradient(
-    135deg,
-    #f6a51d,
-    #ffb12d
-  );
-
-  color: #ffffff;
-
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-}
-
-.challenge-header h2 {
-  margin: 0;
-
-  color: var(--challenge-black);
-
-  font-family: var(--font-heading);
-  font-size: clamp(36px, 5.3vw, 72px);
-
-  font-weight: 650;
-  line-height: 1.13;
-  letter-spacing: -2.5px;
-}
-
-.challenge-header h2 span {
-  font-weight: 450;
-}
-
-.challenge-header h2 em {
-  display: block;
-
-  margin-top: 8px;
-
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.88em;
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: -1.8px;
-}
-
-.challenge-header > p {
-  max-width: 780px;
-
-  margin: 27px auto 0;
-
-  color: var(--challenge-muted);
-
-  font-size: 17px;
-  line-height: 1.75;
-}
-
-/* =========================================
-   CHALLENGE CARDS
-========================================= */
-
 .challenge-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 28px;
 }
 
 .challenge-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-
-  min-height: 420px;
-
-  background: var(--challenge-white);
-
-  border-radius: 15px;
+  grid-template-columns: 1fr 1fr;
+  background: var(--white);
+  border-radius: 6px;
   overflow: hidden;
-
-  box-shadow:
-    0 5px 22px rgba(35, 30, 20, 0.035),
-    0 1px 3px rgba(35, 30, 20, 0.025);
-
-  transition:
-    box-shadow 0.35s ease,
-    transform 0.35s ease;
 }
 
-.challenge-card:hover {
-  box-shadow:
-    0 15px 45px rgba(35, 30, 20, 0.08);
+.challenge-card:nth-child(even) .photo {
+  order: 1;
 }
 
-.challenge-card-reverse {
-  direction: rtl;
+.challenge-card .photo {
+  min-height: clamp(330px, 32vw, 430px);
 }
 
-.challenge-card-reverse > * {
-  direction: ltr;
+.challenge-text {
+  align-self: center;
+  padding: clamp(28px, 5vw, 72px);
 }
 
-/* =========================================
-   IMAGE AREA
-========================================= */
-
-.challenge-image-wrap {
-  position: relative;
-
-  min-height: 420px;
-
-  overflow: hidden;
-  background: #e9e4d9;
+.challenge-title {
+  color: var(--link);
+  font-size: clamp(29px, 3.6vw, 50px);
+  line-height: 1.12;
 }
 
-.challenge-image {
-  object-fit: cover;
-
-  transition: transform 0.8s cubic-bezier(
-    0.22,
-    1,
-    0.36,
-    1
-  );
+.challenge-text p {
+  margin-top: 16px;
+  font-size: 17px;
 }
-
-.challenge-card:hover .challenge-image {
-  transform: scale(1.045);
-}
-
-.challenge-image-overlay {
-  position: absolute;
-  inset: 0;
-
-  background: linear-gradient(
-    180deg,
-    rgba(20, 20, 15, 0.02) 40%,
-    rgba(20, 20, 15, 0.25) 100%
-  );
-
-  pointer-events: none;
-}
-
-.challenge-image-number {
-  position: absolute;
-  left: 24px;
-  bottom: 22px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 48px;
-  height: 48px;
-
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.88);
-  color: var(--challenge-orange);
-
-  font-size: 14px;
-  font-weight: 800;
-
-  backdrop-filter: blur(8px);
-}
-
-/* =========================================
-   CONTENT AREA
-========================================= */
-
-.challenge-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-
-  padding: clamp(32px, 5.3vw, 75px);
-
-  background: #ffffff;
-}
-
-.challenge-number {
-  display: inline-block;
-
-  margin-bottom: 20px;
-
-  color: #9c9b94;
-
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.6px;
-}
-
-.challenge-content h3 {
-  max-width: 520px;
-
-  margin: 0 0 23px;
-
-  color: var(--challenge-orange-light);
-
-  font-family: var(--font-heading);
-  font-size: clamp(34px, 4.2vw, 58px);
-
-  font-weight: 600;
-  line-height: 1.13;
-  letter-spacing: -1.7px;
-}
-
-.challenge-content p {
-  max-width: 540px;
-
-  margin: 0;
-
-  color: var(--challenge-muted);
-
-  font-size: 16px;
-  line-height: 1.9;
-}
-
-/* =========================================
-   BOTTOM DETAIL
-========================================= */
-
-.challenge-bottom-line {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  margin-top: 32px;
-
-  color: #929088;
-
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.challenge-bottom-line > span:first-child {
-  display: block;
-
-  width: 30px;
-  height: 3px;
-
-  flex-shrink: 0;
-
-  border-radius: 10px;
-
-  background: var(--challenge-orange);
-}
-
-/* =========================================
-   TABLET
-========================================= */
-
-@media (max-width: 1000px) {
-  .challenge-section {
-    padding: 70px 0 80px;
-  }
-
-  .challenge-header {
-    margin-bottom: 45px;
-  }
-
-  .challenge-card {
-    min-height: 350px;
-  }
-
-  .challenge-image-wrap {
-    min-height: 350px;
-  }
-
-  .challenge-content {
-    padding: 38px;
-  }
-
-  .challenge-content h3 {
-    font-size: 39px;
-  }
-
-  .challenge-content p {
-    font-size: 14px;
-    line-height: 1.8;
-  }
-}
-
-/* =========================================
-   MOBILE
-========================================= */
 
 @media (max-width: 700px) {
-  .challenge-section {
-    padding: 55px 0 65px;
+  .challenge-card {
+    grid-template-columns: 1fr;
   }
 
-  .challenge-container {
-    width: 92%;
+  .challenge-card:nth-child(even) .photo {
+    order: 0;
   }
 
-  .challenge-header {
-    margin-bottom: 35px;
-  }
-
-  .challenge-eyebrow {
-    padding: 8px 16px;
-    margin-bottom: 17px;
-
-    font-size: 10px;
-  }
-
-  .challenge-header h2 {
-    font-size: clamp(32px, 8vw, 46px);
-    letter-spacing: -1.5px;
-  }
-
-  .challenge-header h2 em {
-    margin-top: 6px;
-    letter-spacing: -1px;
-  }
-
-  .challenge-header > p {
-    margin-top: 20px;
-
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  .challenge-list {
-    gap: 22px;
-  }
-
-  .challenge-card,
-  .challenge-card-reverse {
-    display: flex;
-    flex-direction: column;
-
-    direction: ltr;
-
-    min-height: auto;
-
-    border-radius: 12px;
-  }
-
-  .challenge-image-wrap {
-    width: 100%;
+  .challenge-card .photo {
     min-height: 0;
-
     aspect-ratio: 4 / 3;
   }
 
-  .challenge-content {
-    padding: 28px 25px 30px;
-  }
-
-  .challenge-number {
-    margin-bottom: 13px;
-    font-size: 10px;
-  }
-
-  .challenge-content h3 {
-    margin-bottom: 15px;
-
-    font-size: 34px;
-    letter-spacing: -1px;
-  }
-
-  .challenge-content p {
-    font-size: 14px;
-    line-height: 1.75;
-  }
-
-  .challenge-bottom-line {
-    margin-top: 23px;
-    font-size: 11px;
-  }
-}
-
-/* =========================================
-   SMALL PHONES
-========================================= */
-
-@media (max-width: 400px) {
-  .challenge-content {
-    padding: 24px 20px 26px;
-  }
-
-  .challenge-content h3 {
-    font-size: 29px;
-  }
-
-  .challenge-image-number {
-    width: 40px;
-    height: 40px;
-
-    left: 16px;
-    bottom: 16px;
-
-    font-size: 12px;
-  }
-}
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  .challenge-section *,
-  .challenge-section *::before,
-  .challenge-section *::after {
-    animation: none !important;
-    transition: none !important;
+  .challenge-text {
+    padding: 26px 22px 30px;
   }
 }

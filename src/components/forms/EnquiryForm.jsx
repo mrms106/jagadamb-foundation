@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Copy, Mail, Phone } from "lucide-react";
-import { ORG_NAME, contact } from "@/lib/site";
+import { ORG_NAME, contact } from "@/content/site";
+import "@/components/ui/Button.css";
 import "./forms.css";
 
 const ENDPOINT = "https://api.web3forms.com/submit";
@@ -152,7 +153,7 @@ export default function EnquiryForm({ subject, fields, consent, submitLabel }) {
         <FieldError id="consent-error" message={errors.consent} />
       </div>
 
-      <button type="submit" className="page-btn" disabled={status === "sending"}>
+      <button type="submit" className="button button-solid" disabled={status === "sending"}>
         {status === "sending" ? "Sending…" : submitLabel}
         <ArrowRight size={18} aria-hidden="true" />
       </button>

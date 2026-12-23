@@ -1,103 +1,57 @@
-
 import "./globals.css";
 
 import { Mukta } from "next/font/google";
+import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/layout/Navbar";
+import SiteLoader from "@/components/layout/SiteLoader";
+import JsonLd from "@/components/seo/JsonLd";
+import { siteSchema } from "@/lib/schema";
 import { siteConfig } from "@/lib/seo";
-import Navbar from "@/components/include/Navbar";
-import Footer from "@/components/include/Footer";
 
+// Latin letters load first. Marathi letters load only on pages that show them.
 const mukta = Mukta({
-  subsets: ["latin", "devanagari"],
-  weight: ["400", "500", "600", "700", "800"],
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "800"],
   variable: "--font-mukta",
   display: "swap",
 });
 
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
-
   title: {
     default: siteConfig.title,
     template: `%s | ${siteConfig.name}`,
   },
-
   description: siteConfig.description,
-
-  keywords: siteConfig.keywords,
-
   applicationName: siteConfig.name,
-
-  authors: [
-    {
-      name: siteConfig.name,
-    },
-  ],
-
-  creator: siteConfig.name,
-
-  publisher: siteConfig.name,
-
-  alternates: {
-    canonical: "/",
-  },
-
-  openGraph: {
-    type: "website",
-    locale: siteConfig.locale,
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    title: siteConfig.title,
-    description: siteConfig.description,
-
-    images: [
-      {
-        url: siteConfig.logo,
-        width: 512,
-        height: 512,
-        alt: "Jagadamb Foundation Logo",
-      },
-    ],
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: [siteConfig.logo],
-  },
-
-  robots: {
-    index: true,
-    follow: true,
-  },
-
   category: "nonprofit",
+  // The code from Google Search Console. Nothing is added while it is empty.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
 };
 
+export const viewport = { themeColor: "#ffffff" };
+
+// Runs before the first paint. "js" lets scroll animations start hidden and is
+// removed after 4 seconds if the page's scripts never started, so nothing can
+// stay hidden. "show-loader" plays the opening animation once per visit.
+const startUp = `(function(){var c=document.documentElement.classList;c.add("js");setTimeout(function(){window.__motionReady||c.remove("js")},4000);try{if(!sessionStorage.getItem("jsf-opened")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){c.add("show-loader");sessionStorage.setItem("jsf-opened","1")}}catch(e){}})()`;
+
 export default function RootLayout({ children }) {
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "NGO",
-    name: siteConfig.name,
-    url: siteConfig.url,
-    logo: `${siteConfig.url}${siteConfig.logo}`,
-    description: siteConfig.description,
-  };
-
   return (
-    <html lang="en-IN" className={mukta.variable}>
+    <html
+      lang="en-IN"
+      className={mukta.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body>
+        <script dangerouslySetInnerHTML={{ __html: startUp }} />
+        <JsonLd data={siteSchema} />
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <SiteLoader />
         <Navbar />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema).replace(
-              /</g,
-              "\\u003c"
-            ),
-          }}
-        />
-
         {children}
         <Footer />
       </body>

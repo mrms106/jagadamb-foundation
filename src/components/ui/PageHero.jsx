@@ -1,63 +1,28 @@
 import Image from "next/image";
-import Link from "next/link";
-import { siteConfig, toJsonLd } from "@/lib/seo";
-import "./pages.css";
+import Heading from "@/components/motion/Heading";
+import Breadcrumbs from "./Breadcrumbs";
+import "./PageHero.css";
 
 /** Top of every inner page: breadcrumb, heading, short intro and a photo. */
-export default function PageHero({
-  name,
-  path,
-  eyebrow,
-  title,
-  accent,
-  lead,
-  image,
-  alt,
-  children,
-}) {
-  const breadcrumbs = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name,
-        item: `${siteConfig.url}${path}`,
-      },
-    ],
-  };
-
+export default function PageHero({ name, path, title, lead, photo, children }) {
   return (
     <section className="page-hero">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumbs) }}
-      />
-      <div className="page-wrap page-hero-grid">
-        <div className="page-hero-copy">
-          <nav aria-label="Breadcrumb" className="page-crumbs">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{name}</span>
-          </nav>
-          <p className="page-eyebrow">{eyebrow}</p>
-          <h1>
-            {title} <em>{accent}</em>
-          </h1>
-          <p className="page-lead">{lead}</p>
-          {children && <div className="page-actions">{children}</div>}
+      <div className="wrap page-hero-grid">
+        <div>
+          <Breadcrumbs name={name} path={path} />
+          <Heading as="h1" text={title} onLoad className="title page-hero-title" />
+          <p className="page-hero-lead">{lead}</p>
+          {children && <div className="button-row page-hero-actions">{children}</div>}
         </div>
 
         <div className="page-hero-photo">
           <div className="page-hero-frame">
             <Image
-              src={image}
-              alt={alt}
+              src={photo.image}
+              alt={photo.alt}
               fill
               preload
-              sizes="(max-width: 900px) 100vw, 46vw"
+              sizes="(max-width: 900px) 90vw, 46vw"
             />
           </div>
         </div>

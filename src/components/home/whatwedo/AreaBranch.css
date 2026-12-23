@@ -1,0 +1,164 @@
+.branch {
+  position: relative;
+  margin-bottom: clamp(48px, 6vw, 84px);
+}
+
+/* The branch starts at the left edge, where the page's growing line is */
+
+.branch-line {
+  position: absolute;
+  top: 50%;
+  left: max(clamp(7px, 1.35vw, 20px), calc((100vw - 1460px) / 2));
+  right: 5%;
+  height: 2.5px;
+  margin-top: -1px;
+  background: var(--saffron);
+  transform: scaleX(var(--p, 1));
+  transform-origin: left;
+}
+
+.branch ul {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  height: 268px;
+}
+
+.branch li {
+  position: relative;
+  height: 50%;
+}
+
+.branch li:nth-child(even) {
+  align-self: end;
+}
+
+.branch li:nth-child(odd) {
+  align-self: start;
+}
+
+/* The twig between the branch and the words */
+
+.branch li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 2.5px;
+  height: 34px;
+  background: var(--saffron);
+  transform-origin: bottom;
+  transition: transform 0.35s ease;
+}
+
+.branch li:nth-child(even)::before {
+  top: 0;
+  bottom: auto;
+  transform-origin: top;
+}
+
+.branch a {
+  position: absolute;
+  left: 50%;
+  bottom: 38px;
+  width: max-content;
+  max-width: 184%;
+  padding: 8px 14px;
+  text-align: center;
+  line-height: 1.25;
+  border-radius: 28px 4px;
+  translate: -50% 0;
+  transition:
+    transform 0.55s cubic-bezier(0.34, 1.5, 0.64, 1) 0.1s,
+    background 0.3s ease;
+}
+
+.branch li:nth-child(even) a {
+  top: 38px;
+  bottom: auto;
+}
+
+.branch a:hover {
+  background: var(--saffron-soft);
+}
+
+.branch-marathi {
+  display: block;
+  color: var(--highlight);
+  font-size: clamp(23px, 2.3vw, 34px);
+  font-weight: 800;
+}
+
+.branch-title {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.js .branch li:not([data-on])::before {
+  transform: scaleY(0);
+}
+
+.js .branch li:not([data-on]) a {
+  transform: scale(0);
+}
+
+.branch a {
+  transform-origin: 50% 100%;
+}
+
+.branch li:nth-child(even) a {
+  transform-origin: 50% 0;
+}
+
+/* Phones and small tablets: the branch hangs down and areas sit beside it */
+
+@media (max-width: 820px) {
+  .branch-line {
+    top: 0;
+    bottom: 0;
+    left: calc(5% + 12px);
+    right: auto;
+    width: 2.5px;
+    height: auto;
+    transform: scaleY(var(--p, 1));
+    transform-origin: top;
+  }
+
+  .branch ul {
+    grid-template-columns: 1fr;
+    height: auto;
+    padding-left: 12px;
+  }
+
+  .branch li,
+  .branch li:nth-child(n) {
+    height: auto;
+    padding-left: 32px;
+  }
+
+  .branch li:nth-child(n)::before {
+    top: 50%;
+    left: 0;
+    bottom: auto;
+    width: 26px;
+    height: 2.5px;
+    transform-origin: left;
+  }
+
+  .js .branch li:not([data-on])::before {
+    transform: scaleX(0);
+  }
+
+  .branch li:nth-child(n) a {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 12px;
+    width: auto;
+    max-width: none;
+    padding: 9px 6px;
+    text-align: left;
+    translate: none;
+    transform-origin: 0 50%;
+  }
+}

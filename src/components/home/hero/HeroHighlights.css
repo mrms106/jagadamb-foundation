@@ -1,0 +1,104 @@
+.highlights {
+  position: relative;
+  z-index: 5;
+  width: min(1280px, 90%);
+  margin: -62px auto 0;
+}
+
+.highlights ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--white);
+  border-radius: 4px 48px 4px 4px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.highlight {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: grid;
+  align-content: center;
+  height: 100%;
+  min-height: 128px;
+  padding: 20px 52px 20px 28px;
+
+  line-height: 1.4;
+}
+
+.highlight strong {
+  color: var(--link);
+  font-size: clamp(30px, 2.9vw, 42px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.highlight span {
+  color: var(--ink);
+}
+
+/* On hover, a sun rises from the lower edge */
+
+.highlight::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 100%;
+  width: 120%;
+  aspect-ratio: 1;
+  margin-left: -60%;
+  background: var(--saffron-soft);
+  border-radius: 50%;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.highlight:is(:hover, :focus-visible)::before {
+  transform: translateY(-62%);
+}
+
+.highlight:focus-visible {
+  outline-offset: -4px;
+}
+
+.highlight svg {
+  position: absolute;
+  right: 22px;
+  bottom: 26px;
+  color: var(--link);
+  transition: transform 0.3s ease;
+}
+
+.highlight:hover svg {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 1080px) {
+  .highlights ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .highlight {
+    min-height: 108px;
+  }
+}
+
+@media (max-width: 820px) {
+  .highlights {
+    margin-top: -40px;
+  }
+}
+
+@media (max-width: 560px) {
+  .highlight {
+    align-content: start;
+    padding: 18px 16px;
+  }
+
+  .highlight svg {
+    display: none;
+  }
+}

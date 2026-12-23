@@ -1,4 +1,4 @@
-import { areas } from "@/lib/site";
+import { areas } from "@/content/site";
 
 const name = {
   name: "name",

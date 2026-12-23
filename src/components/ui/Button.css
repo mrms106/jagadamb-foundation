@@ -1,0 +1,87 @@
+.button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 28px;
+
+  border: 1px solid var(--link);
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+
+  transition: transform 0.2s ease, color 0.3s ease;
+}
+
+/* On hover, a sun rises behind the words */
+
+.button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 100%;
+  width: 110%;
+  aspect-ratio: 1;
+  margin-left: -55%;
+  border-radius: 50%;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.button-solid {
+  background: var(--link);
+  color: var(--white);
+}
+
+.button-solid::before {
+  background: var(--link-dark);
+}
+
+.button-plain {
+  background: var(--ivory);
+  color: var(--ink);
+  border-color: rgba(35, 31, 25, 0.45);
+}
+
+.button-plain::before {
+  background: var(--saffron-soft);
+}
+
+.button svg {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+@media (hover: hover) {
+  .button:hover::before {
+    transform: translateY(-72%);
+  }
+
+  .button:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+@media (max-width: 480px) {
+  .button-row .button {
+    width: 100%;
+  }
+}

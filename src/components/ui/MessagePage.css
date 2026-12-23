@@ -1,0 +1,72 @@
+.message-page {
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - 88px);
+  padding: 70px 0;
+  background: var(--cream);
+}
+
+.message-page .wrap {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.message-page .title {
+  font-size: clamp(38px, 5.4vw, 70px);
+}
+
+.message-page .text {
+  margin-top: 16px;
+}
+
+.message-page .text a {
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.message-page .button-row {
+  justify-content: center;
+  margin-top: 28px;
+}
+
+/* Thank-you mark: a sun with a tick */
+
+.thank-mark {
+  width: 120px;
+  margin-bottom: 26px;
+}
+
+.thank-sun {
+  fill: var(--sun);
+  transform-origin: center;
+  animation: sunRise 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+.thank-tick {
+  fill: none;
+  stroke: var(--highlight);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 75;
+  animation: tickDraw 0.5s 0.55s ease-out both;
+}
+
+@keyframes sunRise {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes tickDraw {
+  from {
+    stroke-dashoffset: 75;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

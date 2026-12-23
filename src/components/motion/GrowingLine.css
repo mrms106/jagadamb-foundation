@@ -1,0 +1,92 @@
+.growing-line {
+  position: absolute;
+  left: max(0px, calc((100vw - 1500px) / 2));
+  z-index: 3;
+  width: clamp(14px, 2.7vw, 40px);
+  pointer-events: none;
+}
+
+/* The window slides down while the stem inside slides up by the same amount,
+   so the stem looks drawn. Both are transforms, which phones animate cheaply. */
+
+.line-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translateY(var(--hidden, 0));
+}
+
+.line-stem {
+  height: 100%;
+  transform: translateY(calc(var(--hidden, 0px) * -1));
+}
+
+.line-stem svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.line-stem path {
+  fill: none;
+  stroke: var(--saffron);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.line-seed {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 9px;
+  height: 13px;
+  margin-left: -4.5px;
+  background: var(--brown);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+}
+
+.line-leaf {
+  position: absolute;
+  left: 50%;
+  width: 62%;
+  margin-top: -20px;
+  overflow: visible;
+  transform: scale(0) rotate(40deg);
+  transform-origin: 0 100%;
+  transition: transform 0.7s cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+
+.line-leaf-left {
+  --flip: -1;
+}
+
+.line-leaf[data-on] {
+  transform: scale(var(--flip, 1), 1);
+}
+
+.line-leaf path {
+  fill: var(--leaf);
+}
+
+.line-leaf .line-vein {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 1.4;
+}
+
+.line-sun {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 76%;
+  aspect-ratio: 1;
+  margin: -38% 0 0 -38%;
+  background: var(--sun);
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform 0.6s cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+
+.line-sun[data-on] {
+  transform: none;
+}

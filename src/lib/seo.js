@@ -1,4 +1,4 @@
-import { ORG_NAME } from "./site";
+import { ORG_NAME } from "@/content/site";
 
 const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
@@ -10,29 +10,27 @@ export const siteConfig = {
   description:
     "Jagdamb Social Foundation works in education, healthcare, women empowerment, skill development, environment and humanitarian relief in Maharashtra.",
 
-  // Set NEXT_PUBLIC_SITE_URL to the real domain when the site goes live.
-  url:
+  // The live address. This one setting feeds link previews, canonical links,
+  // the sitemap and structured data. See README.md, "Before going live".
+  url: (
     process.env.NEXT_PUBLIC_SITE_URL ||
-    (productionHost ? `https://${productionHost}` : "http://localhost:3000"),
-
-  logo: "/logo.png",
-  shareImage: "/og.jpg",
-
-  locale: "en_IN",
+    (productionHost ? `https://jagdambfoundation.org/` : "https://jagdambfoundation.org/")
+  ).replace(/\/+$/, ""),
 };
 
-const shareImages = [
-  {
-    url: siteConfig.shareImage,
+/**
+ * Metadata for one page: title, description, canonical link and share preview.
+ * preview is the name of its 1200x630 picture in public/previews.
+ */
+export function pageMetadata({ title, description, path, preview, previewAlt }) {
+  const fullTitle = path === "/" ? title : `${title} | ${ORG_NAME}`;
+  const image = {
+    url: `/previews/${preview}.jpg`,
     width: 1200,
     height: 630,
-    alt: `${ORG_NAME} logo beside a painted village school`,
-  },
-];
-
-/** Metadata for one page, with its own canonical URL and share preview. */
-export function pageMetadata({ title, description, path }) {
-  const fullTitle = path === "/" ? title : `${title} | ${ORG_NAME}`;
+    type: "image/jpeg",
+    alt: previewAlt,
+  };
 
   return {
     title: { absolute: fullTitle },
@@ -40,22 +38,18 @@ export function pageMetadata({ title, description, path }) {
     alternates: { canonical: path },
     openGraph: {
       type: "website",
-      locale: siteConfig.locale,
+      locale: "en_IN",
       siteName: ORG_NAME,
       url: path,
       title: fullTitle,
       description,
-      images: shareImages,
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [siteConfig.shareImage],
+      images: [image],
     },
   };
 }
-
-/** Escapes "<" so the JSON is safe inside a script tag. */
-export const toJsonLd = (data) =>
-  JSON.stringify(data).replace(/</g, "\\u003c");

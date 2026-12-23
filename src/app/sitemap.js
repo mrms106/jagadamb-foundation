@@ -1,7 +1,9 @@
+import { pages } from "@/content/navigation";
 import { siteConfig } from "@/lib/seo";
 
-const paths = ["", "/about", "/projects", "/csr", "/volunteer", "/contact"];
-
+// Every page in the menu. The thank-you page is left out on purpose.
 export default function sitemap() {
-  return paths.map((path) => ({ url: `${siteConfig.url}${path}` }));
+  return pages.map(({ href }) => ({
+    url: `${siteConfig.url}${href === "/" ? "" : href}`,
+  }));
 }

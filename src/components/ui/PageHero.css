@@ -1,0 +1,87 @@
+.page-hero {
+  padding: clamp(28px, 4vw, 52px) 0 clamp(60px, 7vw, 96px);
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.page-hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 84px);
+}
+
+.breadcrumbs {
+  display: flex;
+  gap: 9px;
+  margin-bottom: clamp(24px, 3.4vw, 44px);
+  color: var(--body);
+  font-size: 15px;
+}
+
+.breadcrumbs a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page-hero-title {
+  font-size: clamp(40px, 5.4vw, 74px);
+}
+
+.page-hero-lead {
+  max-width: 54ch;
+  margin-top: 20px;
+  font-size: clamp(17px, 1.4vw, 19px);
+}
+
+.page-hero-actions {
+  margin-top: 30px;
+}
+
+/* The photo sits on a rising sun */
+
+.page-hero-photo {
+  position: relative;
+  padding: 0 clamp(14px, 1.8vw, 26px) clamp(14px, 1.8vw, 26px) 0;
+}
+
+.page-hero-photo::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  aspect-ratio: 1;
+  background: var(--sun);
+  border-radius: 50%;
+  animation: sunUp 1.1s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-hero-frame {
+  position: relative;
+  aspect-ratio: 5 / 4.4;
+  border-radius: 4px 110px 4px 4px;
+  overflow: hidden;
+}
+
+.page-hero-frame img {
+  object-fit: cover;
+}
+
+@keyframes sunUp {
+  from {
+    transform: translate(-30%, -30%) scale(0.6);
+  }
+}
+
+@media (max-width: 900px) {
+  .page-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-hero-frame {
+    aspect-ratio: 4 / 3;
+    border-top-right-radius: 80px;
+  }
+}

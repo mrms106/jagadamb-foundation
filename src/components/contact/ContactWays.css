@@ -1,0 +1,67 @@
+.contact-ways {
+  position: relative;
+  z-index: 2;
+  margin-top: -40px;
+}
+
+.contact-ways ul {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr 1fr;
+  background: var(--white);
+  border-radius: 4px 48px 4px 4px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.contact-ways a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  padding: 28px 26px;
+  transition: background 0.3s ease;
+}
+
+.contact-ways a:hover {
+  background: var(--saffron-soft);
+}
+
+.contact-ways a:focus-visible {
+  outline-offset: -4px;
+}
+
+.contact-ways svg {
+  flex-shrink: 0;
+  color: var(--highlight);
+}
+
+.contact-ways strong {
+  display: block;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.contact-value {
+  color: var(--body);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .contact-ways ul {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-ways li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .contact-ways a {
+    padding: 18px 22px;
+  }
+}
+
+@media (max-width: 420px) {
+  .contact-value {
+    font-size: 15px;
+  }
+}
