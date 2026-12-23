@@ -8,7 +8,7 @@ import StoriesOfHope from "./stories/StoriesOfHope"
 import JoinMovement from "./join/JoinMovement"
 export default function Home() {
   return (
-    <main className="home">
+    <main id="main-content" className="home">
         <Heroslider />
         <HeroHighlights />
         <Challenges />

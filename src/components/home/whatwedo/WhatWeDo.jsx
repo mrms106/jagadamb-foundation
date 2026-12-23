@@ -21,7 +21,7 @@ const initiatives = [
     image: educationImage,
     alt: "Newly built yellow school toilet block with washing taps",
     theme: "orange",
-    link: "/our-work/education",
+    link: "/projects#education",
     linkText: "Explore our education work",
   },
   // {
@@ -34,7 +34,7 @@ const initiatives = [
   //   image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798008762/04_gbio8w.jpg",
   //   alt: "Young saplings at a tree plantation site",
   //   theme: "yellow",
-  //   link: "/our-work/environment",
+  //   link: "/projects#environment",
   //   linkText: "Explore our environment work",
   // },
   {
@@ -47,7 +47,7 @@ const initiatives = [
     image: helthCareImage,
     alt: "Ambulance with a stretcher for patient transport",
     theme: "red",
-    link: "/our-work/healthcare",
+    link: "/projects#healthcare",
     linkText: "Explore our healthcare work",
   },
   {
@@ -60,7 +60,7 @@ const initiatives = [
     image: skillsImage,
     alt: "Participants attending a skill development session",
     theme: "yellow",
-    link: "/our-work/women-empowerment",
+    link: "/projects#women-empowerment",
     linkText: "Explore our livelihood work",
   },
 ];

@@ -1,21 +1,14 @@
-
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import oneimage from './images/03.jpg'
-import twoImage from "./images/01.jpg"
-import thirdImage from "./images/04.jpg"
-import FourthImage from "./images/02.jpg"
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
-import {
-  ArrowRight,
-  Play,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import childrenPhoto from "@/assets/photos/children.jpg";
+import schoolPhoto from "@/assets/photos/school-mural.jpg";
+import plantationPhoto from "@/assets/photos/plantation.jpg";
+import ambulancePhoto from "@/assets/photos/ambulance.jpg";
 
 import "./Hero.css";
 
@@ -23,372 +16,184 @@ const SLIDE_DURATION = 6500;
 
 const slides = [
   {
-    eyebrow: "JAGDAMB SOCIAL FOUNDATION",
-    title: "Seva That",
-    highlight: "Strengthens Communities",
-    ending: "Every Day",
+    eyebrow: "Jagdamb Social Foundation",
+    title: "Seva that",
+    highlight: "strengthens communities",
+    ending: "every day",
     description:
       "Inspired by the vision of Hon. MP Dr. Amol Kolhe, we work towards an educated, healthy, self-reliant and environmentally conscious society.",
-    image:oneimage,
+    image: childrenPhoto,
     alt: "Smiling school children",
-    primaryText: "Support Our Work",
-    primaryLink: "/donate",
-    secondaryText: "Our Story",
-    secondaryLink: "/about",
+    primary: ["See our projects", "/projects"],
+    secondary: ["Our story", "/about"],
   },
   {
-    eyebrow: "EDUCATION",
-    title: "Transforming Schools,",
-    highlight: "Shaping Futures",
-    ending: "for Children",
+    eyebrow: "Education",
+    title: "Transforming schools,",
+    highlight: "shaping futures",
+    ending: "for children",
     description:
       "25+ schools transformed with improved infrastructure, sanitation facilities and more engaging learning spaces.",
-    image: twoImage,
+    image: schoolPhoto,
     alt: "Painted entrance of a Zilla Parishad primary school at Nimgaon Khandoba",
-    primaryText: "Our Initiatives",
-    primaryLink: "/our-work/education",
-    secondaryText: "Get Involved",
-    secondaryLink: "/get-involved",
+    primary: ["Our education work", "/projects#education"],
+    secondary: ["Partner through CSR", "/csr"],
   },
   {
-    eyebrow: "ENVIRONMENT",
-    title: "Restoring Nature,",
-    highlight: "Sustaining Life",
-    ending: "Together",
+    eyebrow: "Environment",
+    title: "Restoring nature,",
+    highlight: "sustaining life",
+    ending: "together",
     description:
       "50,000+ saplings planted and 5+ water bodies rejuvenated through environmental conservation work.",
-    image: thirdImage,
-    alt: "Young saplings at a plantation site",
-    primaryText: "Explore Our Work",
-    primaryLink: "/our-work",
-    secondaryText: "Join as Volunteer",
-    secondaryLink: "/get-involved/volunteer",
+    image: plantationPhoto,
+    alt: "Rows of young saplings on open land with trees behind",
+    primary: ["Our environment work", "/projects#environment"],
+    secondary: ["Join as a volunteer", "/volunteer"],
   },
   {
-    eyebrow: "HEALTHCARE",
-    title: "Bringing Care",
-    highlight: "Closer to People",
-    ending: "Who Need It",
+    eyebrow: "Healthcare",
+    title: "Bringing care",
+    highlight: "closer to people",
+    ending: "who need it",
     description:
       "10,000+ people reached through cancer screening, ambulance support and healthcare equipment donations.",
-    image: FourthImage,
-    alt: "Medical team and community members at a health camp",
-    primaryText: "Join Our Mission",
-    primaryLink: "/get-involved/volunteer",
-    secondaryText: "Learn More",
-    secondaryLink: "/about",
+    image: ambulancePhoto,
+    alt: "Ambulance with its stretcher out, decorated with garlands",
+    primary: ["Our healthcare work", "/projects#healthcare"],
+    secondary: ["Contact us", "/contact"],
   },
 ];
 
-const textVariants = {
-  hidden: {
-    opacity: 0,
-    y: 24,
-    filter: "blur(6px)",
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: {
-      duration: 0.8,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
+const motionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToMotion(callback) {
+  const query = window.matchMedia(motionQuery);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
 
 export default function HeroSlider() {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [direction, setDirection] = useState(1);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  // The other photos wait until the first one has had time to load.
+  const [loadRest, setLoadRest] = useState(false);
 
-  const nextSlide = useCallback(() => {
-    setDirection(1);
-    setActiveSlide((current) => (current + 1) % slides.length);
-  }, []);
+  const reducedMotion = useSyncExternalStore(
+    subscribeToMotion,
+    () => window.matchMedia(motionQuery).matches,
+    () => false
+  );
+  const playing = !paused && !reducedMotion;
 
-  const prevSlide = useCallback(() => {
-    setDirection(-1);
-    setActiveSlide(
-      (current) => (current - 1 + slides.length) % slides.length
-    );
-  }, []);
+  const move = (step) =>
+    setActive((current) => (current + step + slides.length) % slides.length);
 
-  const goToSlide = (index) => {
-    setDirection(index > activeSlide ? 1 : -1);
-    setActiveSlide(index);
-  };
-
-  // Continuous autoplay, including when hovered
   useEffect(() => {
-    const timer = setInterval(nextSlide, SLIDE_DURATION);
+    const timer = setTimeout(() => setLoadRest(true), 1500);
+    return () => clearTimeout(timer);
+  }, []);
 
-    return () => clearInterval(timer);
-  }, [nextSlide]);
-
-  const slide = slides[activeSlide];
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setTimeout(
+      () => setActive((current) => (current + 1) % slides.length),
+      SLIDE_DURATION
+    );
+    return () => clearTimeout(timer);
+  }, [active, playing]);
 
   return (
     <section
-      className="jag-hero"
-      aria-label="Jagadamb Foundation featured initiatives"
+      className={`jag-hero ${playing ? "is-playing" : ""}`}
+      aria-roledescription="carousel"
+      aria-label="Our work"
     >
-      <div className="jag-hero-visual">
-        <AnimatePresence initial={false} mode="sync">
-          <motion.div
-            className="jag-hero-slide"
-            key={activeSlide}
-            initial={{
-              opacity: 0,
-              x: direction * 35,
-            }}
-            animate={{
-              opacity: 1,
-              x: 0,
-            }}
-            exit={{
-              opacity: 0,
-              x: direction * -25,
-            }}
-            transition={{
-              opacity: {
-                duration: 1,
-                ease: "easeInOut",
-              },
-              x: {
-                duration: 1.1,
-                ease: [0.22, 1, 0.36, 1],
-              },
-            }}
+      <div className="jag-hero-media">
+        {slides.map((slide, index) => (
+          <div
+            key={slide.eyebrow}
+            className={`jag-hero-photo ${index === active ? "is-active" : ""}`}
+            aria-hidden={index !== active}
           >
-            {/* Cinematic background image */}
-            <motion.div
-              className="jag-hero-image"
-              initial={{ scale: 1.12 }}
-              animate={{ scale: 1.02 }}
-              transition={{
-                duration: SLIDE_DURATION / 1000,
-                ease: "linear",
-              }}
-            >
+            {(index === 0 || loadRest || index === active) && (
               <Image
                 src={slide.image}
                 alt={slide.alt}
                 fill
-                priority={activeSlide === 0}
+                preload={index === 0}
                 sizes="100vw"
-                className="jag-hero-photo"
               />
-            </motion.div>
+            )}
+          </div>
+        ))}
+      </div>
 
-            {/* Subtle image contrast */}
-            <div className="jag-hero-photo-shade" />
+      <div className="jag-hero-inner">
+        <div className="jag-hero-stack" aria-live={playing ? "off" : "polite"}>
+          {slides.map((slide, index) => {
+            const Heading = index === 0 ? "h1" : "h2";
+            const isActive = index === active;
 
-            {/* Continuously moving ivory watercolor wash */}
-            <motion.div
-              className="jag-hero-wash"
-              initial={{
-                opacity: 0,
-                scale: 0.85,
-                x: -25,
-                filter: "blur(20px)",
-              }}
-              animate={{
-                opacity: [0.78, 1, 0.86, 1],
-                scale: [0.92, 1.06, 0.98, 1.03],
-                x: [0, 12, -8, 0],
-                filter: [
-                  "blur(18px)",
-                  "blur(9px)",
-                  "blur(15px)",
-                  "blur(10px)",
-                ],
-              }}
-              transition={{
-                opacity: {
-                  duration: 9,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                },
-                scale: {
-                  duration: 12,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                },
-                x: {
-                  duration: 14,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                },
-                filter: {
-                  duration: 12,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                },
-              }}
-            />
-
-            {/* Soft spreading orange pigment */}
-            <motion.div
-              className="jag-hero-orange-wash"
-              initial={{
-                opacity: 0,
-                scale: 0.8,
-                x: -15,
-                y: 10,
-              }}
-              animate={{
-                opacity: [0.35, 0.68, 0.42, 0.62],
-                scale: [0.86, 1.08, 0.96, 1.04],
-                x: [0, 18, -12, 0],
-                y: [0, -10, 12, 0],
-              }}
-              transition={{
-                opacity: {
-                  duration: 11,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                },
-                scale: {
-                  duration: 13,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                },
-                x: {
-                  duration: 15,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                },
-                y: {
-                  duration: 12,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                },
-              }}
-            />
-
-            {/* Hero text */}
-            <div className="jag-hero-container">
-              <motion.div
-                className="jag-hero-content"
-                initial="hidden"
-                animate="visible"
-                variants={{
-                  hidden: {},
-                  visible: {
-                    transition: {
-                      staggerChildren: 0.14,
-                      delayChildren: 0.35,
-                    },
-                  },
-                }}
+            return (
+              <div
+                key={slide.eyebrow}
+                className={`jag-hero-content ${isActive ? "is-active" : ""}`}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${slides.length}`}
+                inert={!isActive}
               >
-                <motion.span
-                  className="jag-hero-eyebrow"
-                  variants={textVariants}
-                >
-                  {slide.eyebrow}
-                </motion.span>
-
-                <motion.h1
-                  className="jag-hero-title"
-                  variants={textVariants}
-                >
-                  {slide.title}
-                  <br />
-
-                  <span className="jag-hero-highlight">
-                    {slide.highlight}
-                  </span>
-
-                  <br />
-                  {slide.ending}
-                </motion.h1>
-
-                <motion.p
-                  className="jag-hero-description"
-                  variants={textVariants}
-                >
-                  {slide.description}
-                </motion.p>
-
-                <motion.div
-                  className="jag-hero-actions"
-                  variants={textVariants}
-                >
-                  <Link
-                    href={slide.primaryLink}
-                    className="jag-hero-primary"
-                  >
-                    {slide.primaryText}
-                    <ArrowRight size={17} />
+                <p className="jag-hero-eyebrow">{slide.eyebrow}</p>
+                <Heading className="jag-hero-title">
+                  {slide.title} <span>{slide.highlight}</span> {slide.ending}
+                </Heading>
+                <p className="jag-hero-description">{slide.description}</p>
+                <div className="jag-hero-actions">
+                  <Link href={slide.primary[1]} className="jag-hero-primary">
+                    {slide.primary[0]}
+                    <ArrowRight size={18} aria-hidden="true" />
                   </Link>
-
-                  <Link
-                    href={slide.secondaryLink}
-                    className="jag-hero-secondary"
-                  >
-                    <span className="jag-hero-play">
-                      <Play size={12} fill="currentColor" />
-                    </span>
-
-                    {slide.secondaryText}
+                  <Link href={slide.secondary[1]} className="jag-hero-secondary">
+                    {slide.secondary[0]}
                   </Link>
-                </motion.div>
-              </motion.div>
-            </div>
-          </motion.div>
-        </AnimatePresence>
+                </div>
+              </div>
+            );
+          })}
+        </div>
 
-        {/* Slide controls */}
         <div className="jag-hero-controls">
-          <button
-            type="button"
-            className="jag-hero-arrow"
-            onClick={prevSlide}
-            aria-label="Previous slide"
-          >
-            <ChevronLeft size={19} />
+          <button type="button" onClick={() => move(-1)} aria-label="Previous slide">
+            <ChevronLeft size={20} />
+          </button>
+          <button type="button" onClick={() => move(1)} aria-label="Next slide">
+            <ChevronRight size={20} />
           </button>
 
-          <div className="jag-hero-pagination">
-            {slides.map((item, index) => (
+          <div className="jag-hero-dots">
+            {slides.map((slide, index) => (
               <button
-                key={item.image}
+                key={slide.eyebrow}
                 type="button"
-                className={`jag-hero-dot ${
-                  activeSlide === index ? "active" : ""
-                }`}
-                onClick={() => goToSlide(index)}
-                aria-label={`Go to slide ${index + 1}`}
-                aria-current={
-                  activeSlide === index ? "true" : undefined
-                }
-              />
+                className={index === active ? "is-active" : ""}
+                onClick={() => setActive(index)}
+                aria-label={`Show slide ${index + 1}: ${slide.eyebrow}`}
+                aria-current={index === active ? "true" : undefined}
+              >
+                <span />
+              </button>
             ))}
           </div>
 
           <button
             type="button"
-            className="jag-hero-arrow"
-            onClick={nextSlide}
-            aria-label="Next slide"
+            className="jag-hero-pause"
+            onClick={() => setPaused((value) => !value)}
+            aria-label={paused ? "Play slides" : "Pause slides"}
           >
-            <ChevronRight size={19} />
+            {paused ? <Play size={16} /> : <Pause size={16} />}
           </button>
-        </div>
-
-        {/* Slide progress timer */}
-        <div className="jag-hero-progress">
-          <motion.div
-            key={activeSlide}
-            className="jag-hero-progress-fill"
-            initial={{ width: "0%" }}
-            animate={{ width: "100%" }}
-            transition={{
-              duration: SLIDE_DURATION / 1000,
-              ease: "linear",
-            }}
-          />
         </div>
       </div>
     </section>

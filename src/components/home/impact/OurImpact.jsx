@@ -5,7 +5,7 @@ import { motion, useInView, useMotionValue, useTransform, animate } from "framer
 import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import "./OurImpact.css";
-import impactImg from "./impact.png";
+import impactImg from "./impact.webp";
 
 const stats = [
   { value: 25, suffix: "+", label: "Schools transformed" },
@@ -60,7 +60,7 @@ export default function ImpactStats() {
         >
          <img
             src={impactImg.src}
-            alt="Painted entrance of a Zilla Parishad primary school at Nimgaon Khandoba"
+            alt="People greeting each other at a community event"
             loading="lazy"
           />
 
@@ -126,7 +126,7 @@ export default function ImpactStats() {
             </div>
 
           <motion.a
-            href="/impact"
+            href="/about#impact"
             className="impact-link"
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}

@@ -7,70 +7,29 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 import {
-  FaInstagram,
-  FaFacebookF,
-  FaYoutube,
-  FaLinkedinIn,
-} from "react-icons/fa";
-
-import {
   FiChevronDown,
   FiMenu,
   FiX,
 } from "react-icons/fi";
 
-import "./Navbar.css";
+import { ORG_NAME, areas } from "@/lib/site";
+import { socials } from "./socials";
 
-const socials = [
-  {
-    name: "Instagram",
-    href: "https://www.instagram.com/",
-    Icon: FaInstagram,
-    className: "instagram",
-  },
-  {
-    name: "Facebook",
-    href: "https://www.facebook.com/",
-    Icon: FaFacebookF,
-    className: "facebook",
-  },
-  {
-    name: "YouTube",
-    href: "https://www.youtube.com/",
-    Icon: FaYoutube,
-    className: "youtube",
-  },
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/",
-    Icon: FaLinkedinIn,
-    className: "linkedin",
-  },
-];
+import "./Navbar.css";
 
 const links = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   {
-    label: "Our Work",
-    href: "/our-work",
+    label: "Projects",
+    href: "/projects",
     children: [
-      ["Education", "/our-work/education"],
-      ["Empowerment", "/our-work/empowerment"],
-      ["Social Development", "/our-work/social-development"],
-      ["Community Welfare", "/our-work/community-welfare"],
+      ["All projects", "/projects"],
+      ...areas.map(({ id, title }) => [title, `/projects#${id}`]),
     ],
   },
-  {
-    label: "Get Involved",
-    href: "/get-involved",
-    children: [
-      ["Become a Volunteer", "/get-involved/volunteer"],
-      ["Partner With Us", "/get-involved/partner"],
-      ["Support Our Mission", "/get-involved/donate"],
-    ],
-  },
-  { label: "Updates", href: "/updates" },
+  { label: "CSR", href: "/csr" },
+  { label: "Volunteer", href: "/volunteer" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -84,7 +43,7 @@ function SocialLinks({ className = "" }) {
             className={`social-link ${socialClass}`}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Visit Jagadamb Foundation on ${name}`}
+            aria-label={`${ORG_NAME} on ${name}`}
             title={name}
           >
             <Icon />
@@ -146,10 +105,6 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
-  useEffect(() => {
-    closeAll();
-  }, [pathname]);
-
   return (
     <>
       <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
@@ -160,22 +115,22 @@ export default function Navbar() {
             href="/"
             className="brand"
             onClick={closeAll}
-            aria-label="Jagadamb Foundation home"
+            aria-label={`${ORG_NAME} home`}
           >
             <Image
               className="brand-logo"
-              src="https://res.cloudinary.com/dabeszxyj/image/upload/v1797839043/jagdamb_pratishatan_logo_jeaqrg.jpg"
-              alt="Jagadamb Foundation logo"
-              width={145}
-              height={115}
-              priority
+              src="/emblem.png"
+              alt=""
+              width={87}
+              height={84}
+              loading="eager"
             />
 
             <span className="brand-text">
               <span className="brand-name">
-                Jagadamb
+                Jagdamb
                 <br />
-                Foundation
+                Social Foundation
               </span>
 
               <span className="brand-tagline">

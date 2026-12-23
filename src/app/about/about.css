@@ -1,0 +1,40 @@
+.about-story {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: clamp(24px, 5vw, 80px);
+}
+
+.about-story .page-text {
+  font-size: clamp(17px, 1.5vw, 20px);
+}
+
+.about-belief {
+  padding: clamp(64px, 9vw, 120px) 0;
+  background: #873a1e;
+}
+
+.about-belief p {
+  max-width: 24em;
+  color: #ffffff;
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.about-belief em {
+  color: #ffc766;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.about-inspiration {
+  margin-top: 20px;
+  font-size: clamp(18px, 1.7vw, 23px);
+}
+
+@media (max-width: 900px) {
+  .about-story {
+    grid-template-columns: 1fr;
+  }
+}

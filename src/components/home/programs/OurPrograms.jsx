@@ -5,9 +5,10 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Plus, Minus } from "lucide-react";
 import "./OurPrograms.css";
-import sclImage from '../heroslider/images/01.jpg'
-import HelthCareImg from './images/helthcare.png'
-import reliefImg from './images/relief.png'
+import sclImage from '@/assets/photos/school-mural.jpg'
+import plantationImage from '@/assets/photos/plantation.jpg'
+import HelthCareImg from './images/healthcare.webp'
+import reliefImg from '@/assets/photos/hearing-aid.jpg'
 const programs = [
   {
     number: "01",
@@ -16,8 +17,8 @@ const programs = [
     description:
       "School transformation, infrastructure development, sanitation facilities and better learning environments for children.",
     image: sclImage,
-    alt: "Newly built yellow school toilet block with washing taps",
-    href: "/our-work/education",
+    alt: "Painted entrance of a Zilla Parishad primary school at Nimgaon Khandoba",
+    href: "/projects#education",
     color: "#ef0e0e",
   },
   {
@@ -26,9 +27,9 @@ const programs = [
     subtitle: "Restoring nature, sustaining life",
     description:
       "Tree plantation drives, lake rejuvenation and water conservation to restore green cover and protect natural resources.",
-    image: "https://images.pexels.com/photos/8543577/pexels-photo-8543577.jpeg?_gl=1*3o3ge6*_ga*MTAzNzIwNzY4My4xNzk4MDExMDQ4*_ga_8JE65Q40S6*czE3OTgwMTEwNDckbzEkZzEkdDE3OTgwMTEwNTUkajUyJGwwJGgw",
-    alt: "Young saplings at a tree plantation site",
-    href: "/our-work/environment",
+    image: plantationImage,
+    alt: "Rows of young saplings on open land with trees behind",
+    href: "/projects#environment",
     color: "#ff9f1c",
   },
   {
@@ -38,8 +39,8 @@ const programs = [
     description:
       "Cancer screening, ambulance support and healthcare equipment donations that bring medical help closer to communities.",
     image: HelthCareImg,
-    alt: "Ambulance with a stretcher for patient transport",
-    href: "/our-work/healthcare",
+    alt: "Medical staff attending to people beside an ambulance",
+    href: "/projects#healthcare",
     color: "#f5b51b",
   },
   {
@@ -49,8 +50,8 @@ const programs = [
     description:
       "Forming and strengthening Self-Help Groups, with vocational training, livelihood opportunities and entrepreneurship development.",
     image: "https://images.pexels.com/photos/3869086/pexels-photo-3869086.jpeg?_gl=1*129rrha*_ga*MTAzNzIwNzY4My4xNzk4MDExMDQ4*_ga_8JE65Q40S6*czE3OTgwMTEwNDckbzEkZzEkdDE3OTgwMTExMTQkajU0JGwwJGgw",
-    alt: "Young men and women at a practical technical training session",
-    href: "/our-work/women-empowerment",
+    alt: "Woman working at a sewing machine by a window",
+    href: "/projects#women-empowerment",
     color: "#ef0e0e",
   },
   {
@@ -61,7 +62,7 @@ const programs = [
       "COVID-19 relief, emergency assistance and community welfare initiatives for people who need support.",
     image: reliefImg,
     alt: "Group gathered at a free hearing aid distribution programme",
-    href: "/our-work/humanitarian-relief",
+    href: "/projects#humanitarian-relief",
     color: "#ff9f1c",
   },
 ];
@@ -433,8 +434,8 @@ export default function OurPrograms() {
                     delay: 0.25,
                   }}
                 >
-                  <span>{currentProgram.number} / 03</span>
-                  <span>JAGADAMB FOUNDATION</span>
+                  <span>{currentProgram.number} / 05</span>
+                  <span>JAGDAMB SOCIAL FOUNDATION</span>
                 </motion.div>
               </motion.div>
             </AnimatePresence>

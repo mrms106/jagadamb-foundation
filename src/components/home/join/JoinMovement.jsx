@@ -49,7 +49,7 @@ export default function JoinMovement() {
           <motion.span variants={childReveal} className="join-line" />
 
           <motion.span variants={childReveal} className="join-index">
-            JAGADAMB FOUNDATION
+            JAGDAMB SOCIAL FOUNDATION
           </motion.span>
         </motion.div>
 
@@ -64,7 +64,7 @@ export default function JoinMovement() {
             <h2>
               A better tomorrow
               <br />
-              doesn't happen
+              doesn&apos;t happen
               <br />
               <span>by itself.</span>
             </h2>
@@ -79,7 +79,7 @@ export default function JoinMovement() {
             </p>
 
             <div className="join-actions">
-              <Link href="/get-involved/volunteer" className="join-cta">
+              <Link href="/volunteer" className="join-cta">
                 Become a Volunteer
                 <span className="join-cta-icon" aria-hidden="true">
                   <ArrowUpRight size={19} />

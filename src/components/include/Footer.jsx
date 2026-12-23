@@ -1,11 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
+import { cacheLife } from "next/cache";
 
 import {
-  FaInstagram,
-  FaFacebookF,
-  FaYoutube,
-  FaLinkedinIn,
   FaPhoneAlt,
   FaEnvelope,
   FaMapMarkerAlt,
@@ -13,46 +10,36 @@ import {
 
 import { FiArrowRight } from "react-icons/fi";
 
+import {
+  ORG_NAME,
+  areas,
+  contact,
+  mapLink,
+  mapQuery,
+} from "@/lib/site";
+import { socials } from "./socials";
+
 import "./Footer.css";
-
-const ORG_NAME = "Jagdamb Social Foundation";
-
-// Replace these with the foundation's confirmed details before launch.
-const contact = {
-  phone: "+91 98765 43210",
-  email: "info@jagadambfoundation.org",
-  address: ORG_NAME,
-};
-
-const socials = [
-  { name: "Instagram", href: "https://www.instagram.com/", Icon: FaInstagram },
-  { name: "Facebook", href: "https://www.facebook.com/", Icon: FaFacebookF },
-  { name: "YouTube", href: "https://www.youtube.com/", Icon: FaYoutube },
-  { name: "LinkedIn", href: "https://www.linkedin.com/", Icon: FaLinkedinIn },
-];
 
 const quickLinks = [
   ["Home", "/"],
   ["About Us", "/about"],
-  ["Our Work", "/our-work"],
-  ["Impact", "/impact"],
-  ["Updates", "/updates"],
+  ["Our Impact", "/about#impact"],
+  ["Projects", "/projects"],
+  ["CSR", "/csr"],
+  ["Volunteer", "/volunteer"],
   ["Contact", "/contact"],
 ];
 
-const programs = [
-  ["Education", "/our-work/education"],
-  ["Environment", "/our-work/environment"],
-  ["Healthcare", "/our-work/healthcare"],
-  ["Women Empowerment & Skills", "/our-work/women-empowerment"],
-  ["Humanitarian Relief", "/our-work/humanitarian-relief"],
-  ["Volunteer", "/get-involved/volunteer"],
-];
+// Cached so the page can be built ahead of time; refreshes about once a day.
+async function getCurrentYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
 
-export default function Footer() {
-  const year = new Date().getFullYear();
-  const mapQuery = encodeURIComponent(contact.address);
-  const mapLink = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+export default async function Footer() {
+  const year = await getCurrentYear();
 
   return (
     <footer className="site-footer">
@@ -62,8 +49,8 @@ export default function Footer() {
           <div className="footer-brand-area">
             <Link href="/" className="footer-brand">
               <Image
-                src="https://res.cloudinary.com/dabeszxyj/image/upload/v1797839043/jagdamb_pratishatan_logo_jeaqrg.jpg"
-                alt={`${ORG_NAME} logo`}
+                src="/emblem.png"
+                alt=""
                 width={90}
                 height={90}
                 className="footer-logo"
@@ -138,9 +125,9 @@ export default function Footer() {
             <h3 className="footer-heading">Our Initiatives</h3>
 
             <ul>
-              {programs.map(([label, href]) => (
-                <li key={href}>
-                  <Link href={href}>{label}</Link>
+              {areas.map(({ id, title }) => (
+                <li key={id}>
+                  <Link href={`/projects#${id}`}>{title}</Link>
                 </li>
               ))}
             </ul>
@@ -173,7 +160,7 @@ export default function Footer() {
             <h3 className="footer-heading">Contact Us</h3>
 
             <a
-              href={`tel:${contact.phone.replace(/\s/g, "")}`}
+              href={contact.phoneHref}
               className="footer-contact-link"
             >
               <FaPhoneAlt aria-hidden="true" />
@@ -207,12 +194,6 @@ export default function Footer() {
           <p>
             © {year} {ORG_NAME}. All rights reserved.
           </p>
-
-          <div className="footer-legal-links">
-            <Link href="/privacy-policy">Privacy Policy</Link>
-            <span />
-            <Link href="/terms-and-conditions">Terms & Conditions</Link>
-          </div>
 
           <p className="footer-credit">
             Education <span>·</span> Empowerment <span>·</span> Social Development

@@ -1,296 +1,150 @@
-
 /* =========================================
-   JAGADAMB FOUNDATION
-   Premium Curved Hero Highlights
-   Responsive + Compact + Overflow Fixed
+   HERO HIGHLIGHTS
+   One white panel that overlaps the hero
 ========================================= */
 
 .hero-highlights {
-  --highlight-orange: #e65c17;
-  --highlight-orange-dark: #c94a0b;
-  --highlight-text: #211915;
-  --highlight-ivory: #fffaf4;
-
   position: relative;
   z-index: 5;
+  width: min(1280px, 90%);
+  margin: -62px auto 0;
+}
 
-  width: 100%;
-  max-width: 100%;
+.hero-highlights-panel {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
 
-  margin-top: -40px;
-
-  background: transparent;
-  isolation: isolate;
-
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(70, 30, 10, 0.12);
   overflow: hidden;
 }
 
-/* =========================================
-   CURVED IVORY PANEL
-   Both sides curve without extending viewport
-========================================= */
-
-.hero-highlights::before {
-  content: "";
-
-  position: absolute;
-  z-index: -1;
-
-  top: 0;
-  left: 0;
-
-  width: 100%;
-  height: 100%;
-  min-height: 95px;
-
-  background:
-    radial-gradient(
-      ellipse at 15% 0%,
-      #ffffff 0%,
-      transparent 65%
-    ),
-    var(--highlight-ivory);
-
-  border-radius:
-    50% 50% 0 0 /
-    55px 55px 0 0;
-
-  box-shadow:
-    0 -5px 22px rgba(35, 22, 15, 0.035);
+.hero-highlights-panel li + li {
+  border-left: 1px solid #f1e6dc;
 }
 
-/* =========================================
-   CONTENT GRID
-========================================= */
-
-.hero-highlights-inner {
+.hero-highlight {
   position: relative;
-  z-index: 1;
-
-  width: min(1240px, 91%);
-  max-width: 100%;
-
-  min-height: 95px;
-
-  margin: 0 auto;
-  padding: 16px 0 19px;
-
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-
-  align-items: center;
-}
-
-/* =========================================
-   HIGHLIGHT ITEMS
-========================================= */
-
-.hero-highlight-item {
   display: flex;
   align-items: center;
-  justify-content: center;
-
-  gap: 12px;
-  padding: 5px 14px;
-
-  min-width: 0;
+  gap: 15px;
+  height: 100%;
+  min-height: 124px;
+  padding: 22px 36px 22px 22px;
 }
 
-.hero-highlight-item:not(:last-child) {
-  border-right: 1px solid rgba(37, 27, 25, 0.055);
+/* Colour rises from the bottom on hover */
+
+.hero-highlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff3e0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* =========================================
-   ICON WRAPPER
-========================================= */
-
-.hero-highlight-icon-wrap {
-  display: grid;
-  place-items: center;
-
-  flex-shrink: 0;
-
-  color: var(--highlight-orange);
-
-  transition:
-    color 0.25s ease,
-    transform 0.3s ease;
+.hero-highlight:hover::before,
+.hero-highlight:focus-visible::before {
+  transform: scaleY(1);
 }
 
-.hero-highlight-item:hover .hero-highlight-icon-wrap {
-  color: var(--highlight-orange-dark);
+.hero-highlight > * {
+  position: relative;
+}
+
+.hero-highlight:focus-visible {
+  outline-offset: -4px;
 }
 
 .hero-highlight-icon {
-  display: block;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
 
-  width: 37px;
-  height: 37px;
-
-  transition:
-    transform 0.3s ease,
-    color 0.3s ease;
+  background: #ffecd2;
+  color: #c94a12;
+  border-radius: 50%;
+  transition: background 0.35s ease, color 0.35s ease;
 }
 
-/* =========================================
-   TEXT
-========================================= */
+.hero-highlight:hover .hero-highlight-icon {
+  background: #c94a12;
+  color: #ffffff;
+}
 
 .hero-highlight-text {
-  min-width: 0;
+  display: grid;
+  gap: 3px;
+  color: #5f5a50;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
-.hero-highlight-text h2,
-.hero-highlight-text p {
-  margin: 0;
-
-  color: var(--highlight-text);
-
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.35;
-
-  overflow-wrap: anywhere;
+.hero-highlight-text strong {
+  color: #211915;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.hero-highlight-text p {
-  font-weight: 650;
+.hero-highlight-arrow {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  color: #c94a12;
+  opacity: 0;
+  transform: translate(-5px, 5px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-/* =========================================
-   TABLET
-========================================= */
+.hero-highlight:hover .hero-highlight-arrow {
+  opacity: 1;
+  transform: none;
+}
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
+  .hero-highlights-panel {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-highlights-panel li:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .hero-highlights-panel li:nth-child(n + 3) {
+    border-top: 1px solid #f1e6dc;
+  }
+
+  .hero-highlight {
+    min-height: 100px;
+  }
+}
+
+@media (max-width: 820px) {
   .hero-highlights {
-    margin-top: -32px;
+    margin-top: -40px;
   }
+}
 
-  .hero-highlights::before {
-    border-radius:
-      50% 50% 0 0 /
-      38px 38px 0 0;
-  }
-
-  .hero-highlights-inner {
-    width: 95%;
-    min-height: 85px;
-
-    padding: 14px 0 16px;
-  }
-
-  .hero-highlight-item {
-    gap: 9px;
-    padding: 5px 8px;
+@media (max-width: 560px) {
+  .hero-highlight {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 16px;
   }
 
   .hero-highlight-icon {
-    width: 30px;
-    height: 30px;
+    width: 46px;
+    height: 46px;
   }
 
-  .hero-highlight-text h2,
-  .hero-highlight-text p {
-    font-size: 11px;
-  }
-}
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 600px) {
-  .hero-highlights {
-    margin-top: -24px;
-  }
-
-  .hero-highlights::before {
-    left: 0;
-
-    width: 100%;
-    min-height: 100%;
-
-    border-radius:
-      32px 32px 0 0 /
-      32px 32px 0 0;
-  }
-
-  .hero-highlights-inner {
-    width: 91%;
-    max-width: 100%;
-
-    min-height: auto;
-
-    padding: 19px 0 20px;
-
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px 7px;
-  }
-
-  .hero-highlight-item {
-    justify-content: flex-start;
-
-    gap: 10px;
-    padding: 5px 7px;
-  }
-
-  .hero-highlight-item:not(:last-child) {
-    border-right: none;
-  }
-
-  .hero-highlight-icon {
-    width: 29px;
-    height: 29px;
-  }
-
-  .hero-highlight-text h2,
-  .hero-highlight-text p {
-    font-size: 11px;
-  }
-}
-
-/* =========================================
-   SMALL PHONES
-========================================= */
-
-@media (max-width: 360px) {
-  .hero-highlights {
-    margin-top: -20px;
-  }
-
-  .hero-highlights-inner {
-    width: 94%;
-
-    padding: 16px 0 18px;
-
-    gap: 11px 4px;
-  }
-
-  .hero-highlight-item {
-    gap: 7px;
-    padding: 4px;
-  }
-
-  .hero-highlight-icon {
-    width: 25px;
-    height: 25px;
-  }
-
-  .hero-highlight-text h2,
-  .hero-highlight-text p {
-    font-size: 10px;
-  }
-}
-
-/* =========================================
-   REDUCED MOTION ACCESSIBILITY
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-highlights *,
-  .hero-highlights *::before,
-  .hero-highlights *::after {
-    animation: none !important;
-    transition: none !important;
+  .hero-highlight-text strong {
+    font-size: 16px;
   }
 }
