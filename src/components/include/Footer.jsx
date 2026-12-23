@@ -11,9 +11,18 @@ import {
   FaMapMarkerAlt,
 } from "react-icons/fa";
 
-import { FiArrowUpRight, FiArrowRight } from "react-icons/fi";
+import { FiArrowRight } from "react-icons/fi";
 
 import "./Footer.css";
+
+const ORG_NAME = "Jagdamb Social Foundation";
+
+// Replace these with the foundation's confirmed details before launch.
+const contact = {
+  phone: "+91 98765 43210",
+  email: "info@jagadambfoundation.org",
+  address: ORG_NAME,
+};
 
 const socials = [
   { name: "Instagram", href: "https://www.instagram.com/", Icon: FaInstagram },
@@ -33,53 +42,50 @@ const quickLinks = [
 
 const programs = [
   ["Education", "/our-work/education"],
-  ["Empowerment", "/our-work/empowerment"],
-  ["Social Development", "/our-work/social-development"],
-  ["Community Welfare", "/our-work/community-welfare"],
+  ["Environment", "/our-work/environment"],
+  ["Healthcare", "/our-work/healthcare"],
+  ["Women Empowerment & Skills", "/our-work/women-empowerment"],
+  ["Humanitarian Relief", "/our-work/humanitarian-relief"],
   ["Volunteer", "/get-involved/volunteer"],
 ];
 
 export default function Footer() {
-  const year = 2026;
+  const year = new Date().getFullYear();
+  const mapQuery = encodeURIComponent(contact.address);
+  const mapLink = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
   return (
     <footer className="site-footer">
-
       <div className="footer-container">
-
         {/* Brand & Map Top Area */}
         <div className="footer-intro">
-
           <div className="footer-brand-area">
             <Link href="/" className="footer-brand">
               <Image
                 src="https://res.cloudinary.com/dabeszxyj/image/upload/v1797839043/jagdamb_pratishatan_logo_jeaqrg.jpg"
-                alt="Jagadamb Foundation logo"
+                alt={`${ORG_NAME} logo`}
                 width={90}
                 height={90}
                 className="footer-logo"
               />
 
               <span className="footer-brand-title">
-                Jagadamb
+                Jagdamb
                 <br />
-                Foundation
+                Social Foundation
               </span>
             </Link>
 
             <p className="footer-description">
-              Jagadamb Foundation is committed to education,
-              empowerment, and social development, supporting
-              initiatives that contribute to stronger and more
-              inclusive communities.
+              {ORG_NAME} works for education, healthcare, women
+              empowerment, skill development, environmental conservation and
+              humanitarian relief.
             </p>
           </div>
 
           <div className="footer-location-area">
             <div>
-              <span className="footer-location-label">
-                CONNECT WITH US
-              </span>
+              <span className="footer-location-label">CONNECT WITH US</span>
 
               <h3>
                 Together, we can
@@ -88,13 +94,13 @@ export default function Footer() {
               </h3>
 
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Jagadamb+Foundation"
+                href={mapLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer-location-button"
               >
                 Find Our Location
-                <span>
+                <span aria-hidden="true">
                   <FiArrowRight />
                 </span>
               </a>
@@ -102,24 +108,21 @@ export default function Footer() {
 
             <div className="footer-map-frame">
               <iframe
-                title="Jagadamb Foundation location on Google Maps"
-                src="https://maps.google.com/maps?q=Jagadamb%20Foundation&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                title={`${ORG_NAME} location on Google Maps`}
+                src={`https://maps.google.com/maps?q=${mapQuery}&z=13&output=embed`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
               />
             </div>
           </div>
-
         </div>
 
         <div className="footer-divider" />
 
-        {/* Four Column Navigation */}
+        {/* Navigation Columns */}
         <div className="footer-main-grid">
-
-          {/* Navigation */}
-          <div className="footer-link-block">
+          <nav className="footer-link-block" aria-label="Footer navigation">
             <h3 className="footer-heading">Navigation</h3>
 
             <ul>
@@ -129,10 +132,9 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Programs */}
-          <div className="footer-link-block">
+          <nav className="footer-link-block" aria-label="Our initiatives">
             <h3 className="footer-heading">Our Initiatives</h3>
 
             <ul>
@@ -142,9 +144,8 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Social Connect */}
           <div className="footer-social-block">
             <h3 className="footer-heading">Social Connect</h3>
 
@@ -159,7 +160,7 @@ export default function Footer() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Jagadamb Foundation on ${name}`}
+                  aria-label={`${ORG_NAME} on ${name}`}
                   title={name}
                 >
                   <Icon />
@@ -168,61 +169,56 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Contact */}
           <div className="footer-contact-block">
             <h3 className="footer-heading">Contact Us</h3>
 
-            <a href="tel:+919876543210" className="footer-contact-link">
-              <FaPhoneAlt />
-              <span>+91 98765 43210</span>
-            </a>
-
             <a
-              href="mailto:info@jagadambfoundation.org"
+              href={`tel:${contact.phone.replace(/\s/g, "")}`}
               className="footer-contact-link"
             >
-              <FaEnvelope />
-              <span>info@jagadambfoundation.org</span>
+              <FaPhoneAlt aria-hidden="true" />
+              <span>{contact.phone}</span>
             </a>
 
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Jagadamb+Foundation"
+              href={`mailto:${contact.email}`}
+              className="footer-contact-link"
+            >
+              <FaEnvelope aria-hidden="true" />
+              <span>{contact.email}</span>
+            </a>
+
+            <a
+              href={mapLink}
               target="_blank"
               rel="noopener noreferrer"
               className="footer-contact-link"
             >
-              <FaMapMarkerAlt />
-              <span>Jagadamb Foundation</span>
+              <FaMapMarkerAlt aria-hidden="true" />
+              <span>{contact.address}</span>
             </a>
           </div>
-
         </div>
 
         <div className="footer-divider footer-bottom-divider" />
 
         {/* Bottom Bar */}
         <div className="footer-bottom">
-
           <p>
-            © {year} Jagadamb Foundation. All rights reserved.
+            © {year} {ORG_NAME}. All rights reserved.
           </p>
 
           <div className="footer-legal-links">
             <Link href="/privacy-policy">Privacy Policy</Link>
             <span />
-            <Link href="/terms-and-conditions">
-              Terms & Conditions
-            </Link>
+            <Link href="/terms-and-conditions">Terms & Conditions</Link>
           </div>
 
           <p className="footer-credit">
             Education <span>·</span> Empowerment <span>·</span> Social Development
           </p>
-
         </div>
-
       </div>
-
     </footer>
   );
 }

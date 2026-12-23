@@ -7,9 +7,9 @@ import { ArrowUpRight } from "lucide-react";
 import "./OurImpact.css";
 
 const stats = [
-  { value: 95, suffix: "K+", label: "Children reached through education and support" },
-  { value: 150, suffix: "K+", label: "Volunteers contributing to change" },
-  { value: 15, suffix: "+", label: "Communities reached through initiatives" },
+  { value: 25, suffix: "+", label: "Schools transformed" },
+  { value: 50, suffix: "K+", label: "Saplings planted" },
+  { value: 20, suffix: "K+", label: "Lives supported through community and humanitarian initiatives" },
 ];
 
 function Counter({ value, suffix }) {
@@ -39,7 +39,9 @@ function Counter({ value, suffix }) {
     return unsubscribe;
   }, [rounded, suffix]);
 
-  return <span ref={ref} className="impact-number">0{suffix}</span>;
+  return  <span ref={ref} className="impact-number">
+    {`${value}${suffix}`}
+  </span>
 }
 
 export default function ImpactStats() {
@@ -55,9 +57,9 @@ export default function ImpactStats() {
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
         >
-          <img
-            src="https://images.squarespace-cdn.com/content/v1/584fb58a725e254d6b0830a3/1542762756207-CEBPBZYBGKTC8SS2X3KN/1730%2BAzad%2BIndia_PWB_Ronbwilson_0360.jpg"
-            alt="A rural Indian student learning to write on a classroom chalkboard"
+         <img
+            src="https://res.cloudinary.com/dabeszxyj/image/upload/v1798011803/03_qin9dj.jpg"
+            alt="Painted entrance of a Zilla Parishad primary school at Nimgaon Khandoba"
             loading="lazy"
           />
 

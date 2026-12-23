@@ -5,43 +5,61 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Plus, Minus } from "lucide-react";
 import "./OurPrograms.css";
-
 const programs = [
   {
     number: "01",
-    title: "Education & Learning",
-    subtitle: "Creating opportunities through education",
+    title: "Education & School Transformation",
+    subtitle: "Transforming schools, shaping futures",
     description:
-      "Supporting learning opportunities, educational resources, and initiatives that help children develop knowledge, confidence, and the skills to shape their future.",
-    image:
-      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1400&q=85",
-    alt: "Children participating in a learning activity",
+      "School transformation, infrastructure development, sanitation facilities and better learning environments for children.",
+    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798008206/01_pxuias.jpg",
+    alt: "Newly built yellow school toilet block with washing taps",
     href: "/our-work/education",
     color: "#ef0e0e",
   },
   {
     number: "02",
-    title: "Community Empowerment",
-    subtitle: "Building stronger communities together",
+    title: "Environment Conservation",
+    subtitle: "Restoring nature, sustaining life",
     description:
-      "Encouraging community participation, awareness, and development initiatives that create meaningful opportunities for individuals and families.",
-    image:
-      "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1400&q=85",
-    alt: "Community members working together on a social initiative",
-    href: "/our-work/community",
+      "Tree plantation drives, lake rejuvenation and water conservation to restore green cover and protect natural resources.",
+    image: "https://images.pexels.com/photos/8543577/pexels-photo-8543577.jpeg?_gl=1*3o3ge6*_ga*MTAzNzIwNzY4My4xNzk4MDExMDQ4*_ga_8JE65Q40S6*czE3OTgwMTEwNDckbzEkZzEkdDE3OTgwMTEwNTUkajUyJGwwJGgw",
+    alt: "Young saplings at a tree plantation site",
+    href: "/our-work/environment",
     color: "#ff9f1c",
   },
   {
     number: "03",
-    title: "Social Development",
-    subtitle: "Care, inclusion, and meaningful change",
+    title: "Healthcare",
+    subtitle: "Healthcare for all",
     description:
-      "Working toward a more inclusive society through care, support, awareness, and initiatives that contribute to the well-being of communities.",
-    image:
-      "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1400&q=85",
-    alt: "People coming together to support social development",
-    href: "/our-work/social-development",
+      "Cancer screening, ambulance support and healthcare equipment donations that bring medical help closer to communities.",
+    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798010796/helthcar01_tgyhqh.jpg",
+    alt: "Ambulance with a stretcher for patient transport",
+    href: "/our-work/healthcare",
     color: "#f5b51b",
+  },
+  {
+    number: "04",
+    title: "Women Empowerment & Skills",
+    subtitle: "Building confidence and financial independence",
+    description:
+      "Forming and strengthening Self-Help Groups, with vocational training, livelihood opportunities and entrepreneurship development.",
+    image: "https://images.pexels.com/photos/3869086/pexels-photo-3869086.jpeg?_gl=1*129rrha*_ga*MTAzNzIwNzY4My4xNzk4MDExMDQ4*_ga_8JE65Q40S6*czE3OTgwMTEwNDckbzEkZzEkdDE3OTgwMTExMTQkajU0JGwwJGgw",
+    alt: "Young men and women at a practical technical training session",
+    href: "/our-work/women-empowerment",
+    color: "#ef0e0e",
+  },
+  {
+    number: "05",
+    title: "Humanitarian Relief",
+    subtitle: "Standing together in times of need",
+    description:
+      "COVID-19 relief, emergency assistance and community welfare initiatives for people who need support.",
+    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798010541/5-relief_gbinxr.jpg",
+    alt: "Group gathered at a free hearing aid distribution programme",
+    href: "/our-work/humanitarian-relief",
+    color: "#ff9f1c",
   },
 ];
 

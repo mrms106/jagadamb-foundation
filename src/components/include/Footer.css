@@ -500,3 +500,5 @@
     animation: none !important;
   }
 }
+.footer-contact-block { font-style: normal; }
+.footer-tagline { font-size: 1.75rem; line-height: 1.3; }

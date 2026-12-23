@@ -6,32 +6,18 @@ import {
   UsersRound,
   Leaf,
   Heart,
+  GraduationCap,
+  HandHeart,
 } from "lucide-react";
 
 import { motion } from "framer-motion";
 import "./HeroHighlights.css";
 
 const highlights = [
-  {
-    icon: BookOpen,
-    title: "Education",
-    subtitle: "for All",
-  },
-  {
-    icon: UsersRound,
-    title: "Community",
-    subtitle: "Empowerment",
-  },
-  {
-    icon: Leaf,
-    title: "Sustainable",
-    subtitle: "Development",
-  },
-  {
-    icon: Heart,
-    title: "Care &",
-    subtitle: "Support",
-  },
+  { icon: BookOpen, title: "Education", subtitle: "& Schools" },
+  { icon: Leaf, title: "Environment", subtitle: "Conservation" },
+  { icon: UsersRound, title: "Women", subtitle: "Empowerment" },
+  { icon: Heart, title: "Healthcare", subtitle: "for All" },
 ];
 
 const containerVariants = {

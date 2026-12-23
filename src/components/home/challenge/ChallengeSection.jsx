@@ -10,39 +10,35 @@ import "./ChallengeSection.css";
 const challenges = [
   {
     number: "01",
-    title: "Farmer Distress & Water Scarcity",
+    title: "Schools That Need Better Spaces",
     description:
-      "Farmers across Maharashtra face growing uncertainty from irregular rainfall, drought, rising cultivation costs, and crop losses. Water scarcity and unstable agricultural incomes put pressure on farming families and rural communities.",
-    image:
-      "https://www.ruralvoice.in/uploads/images/2026/06/image_750x_6a3242a856c02.jpg",
-    alt:
-      "Maharashtra farmer examining dry soil in a drought-affected agricultural field",
+      "Worn buildings and inadequate sanitation can make learning harder. We work on school transformation, infrastructure and toilet facilities to create safer, more welcoming places to learn.",
+    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798008994/c1_hlzyaz.jpg",
+    alt: "New English School building at Nimgaon",
     imageSide: "left",
+    tagline: "Every child deserves a better place to learn.",
   },
   {
     number: "02",
-    title: "Unequal Access to Education",
+    title: "Water & Green Cover Under Pressure",
     description:
-      "Many children in rural and tribal communities face barriers to quality education, including limited learning resources, inadequate facilities, and fewer opportunities to develop essential skills. Every child deserves the chance to learn and build a better future.",
-    image:
-      "https://give.do/blog/wp-content/uploads/2021/11/Education-top-10-blog-banner.jpg",
-    alt:
-      "Children in India learning and developing through educational support",
+      "Healthy communities depend on water and nature. Through lake rejuvenation, plantation drives and conservation, we work to restore green cover and protect water resources.",
+    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798009001/water_nzov1g.jpg",
+    alt: "Excavation work at a water body with a shallow pool of water",
     imageSide: "right",
+    tagline: "Restoring nature, sustaining life.",
   },
   {
     number: "03",
-    title: "Healthcare & Women's Livelihoods",
+    title: "Health, Skills & Livelihoods",
     description:
-      "Women in rural communities can face barriers to healthcare, financial independence, and skill development. Better access to health services, vocational training, and livelihood opportunities can help women build stronger families and more resilient communities.",
-    image:
-      "https://files.globalgiving.org/pfil/1833/pict_large.jpg?m=1188574682000",
-    alt:
-      "Rural women in Maharashtra participating in vocational and computer skills training",
+      "Limited access to healthcare and training can hold families back. We support cancer screening and ambulance services, strengthen women's Self-Help Groups and offer vocational skill development.",
+    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798008998/skills_bcxrwj.jpg",
+    alt: "Young men and women at a practical technical training session",
     imageSide: "left",
+    tagline: "Building stronger, self-reliant communities.",
   },
 ];
-
 
 function ChallengeCard({ challenge, index }) {
   const ref = useRef(null);
@@ -126,7 +122,7 @@ function ChallengeCard({ challenge, index }) {
 
         <div className="challenge-bottom-line">
           <span />
-          <span>Every child deserves an opportunity.</span>
+          <span>{challenge.tagline}</span>
         </div>
       </motion.div>
     </motion.article>
@@ -166,17 +162,16 @@ export default function ChallengeSection() {
           </span>
 
           <h2 id="challenge-heading">
-            Millions of Children{" "}
-            <span>Risk Being</span>
-            <em>Left Behind</em>
-          </h2>
+  Communities Need{" "}
+  <span>More Than</span>
+  <em>One-Time Help</em>
+</h2>
 
-          <p>
-            Without urgent action today, an entire generation
-            of India&apos;s most vulnerable children may grow up
-            without the education, skills, or confidence to
-            shape their own futures.
-          </p>
+<p>
+  Lasting change comes from consistent effort in education,
+  health, livelihoods and the environment, so that people
+  are empowered and communities grow stronger.
+</p>
         </motion.div>
 
         <div className="challenge-list">

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import "./JoinMovement.css";
+import Link from "next/link";
 
 export default function JoinMovement() {
   const sectionReveal = {
@@ -70,24 +71,25 @@ export default function JoinMovement() {
           </motion.div>
 
           <motion.div variants={childReveal} className="join-right">
-            <p>
-              It starts with people who care. Your time, your kindness,
-              and your support can help create meaningful change
-              in communities.
+           <p>
+              Join Jagdamb Social Foundation in its work for education,
+              healthcare, women empowerment, skill development and the
+              environment. Your time and support can help strengthen
+              communities.
             </p>
 
             <div className="join-actions">
-              <a href="/volunteer" className="join-cta">
+              <Link href="/get-involved/volunteer" className="join-cta">
                 Become a Volunteer
-                <span className="join-cta-icon">
+                <span className="join-cta-icon" aria-hidden="true">
                   <ArrowUpRight size={19} />
                 </span>
-              </a>
+              </Link>
 
-              <a href="/csr" className="join-csr-link">
-                <span>Explore CSR</span>
-                <ArrowRight size={18} className="join-csr-arrow" />
-              </a>
+              <Link href="/csr" className="join-csr-link">
+                <span>Partner with us through CSR</span>
+                <ArrowRight size={18} className="join-csr-arrow" aria-hidden="true" />
+              </Link>
             </div>
           </motion.div>
         </motion.div>

@@ -5,23 +5,23 @@ import "./StoriesOfHope.css";
 
 const images = [
   {
-    src: "https://miro.medium.com/v2/resize%3Afit%3A1358/format%3Awebp/1%2AZJMybLMdP5djPWrvFhC_6Q.png",
-    alt: "Volunteer helping children with their studies",
+    src: "https://images.pexels.com/photos/35558791/pexels-photo-35558791.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    alt: "Students writing on slates in a village school in Melghat, Maharashtra",
     className: "hope-image-large",
   },
   {
-    src: "https://cms.dmpcdn.com/news/2022/04/13/1b7b9860-bb08-11ec-b3f1-d3b6ec7bc955_original.jpg",
-    alt: "Children learning together in a community classroom",
+    src: "https://images.unsplash.com/photo-1709633644385-e4e51e5646f1?fm=jpg&q=80&w=1200&auto=format&fit=crop",
+    alt: "A woman holding soil in her hands in Nagpur, Maharashtra",
     className: "hope-image-small",
   },
   {
-    src: "https://miro.medium.com/v2/resize%3Afit%3A1400/0%2ALhqlSqYC4debF-Ki.jpg",
-    alt: "Community educator teaching children",
+    src: "https://images.pexels.com/photos/20515274/pexels-photo-20515274.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "A farmer with oxen in Nagpur, Maharashtra",
     className: "hope-image-small",
   },
   {
-    src: "https://www.uri.org/sites/default/files/styles/hero_banner/public/media/images/2020/CSK%204.jpg?h=7d0332b7",
-    alt: "Children participating in an outdoor learning activity",
+    src: "https://images.pexels.com/photos/20458051/pexels-photo-20458051.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    alt: "Farmers harvesting crops in a field in Nagpur, Maharashtra",
     className: "hope-image-wide",
   },
 ];
@@ -43,10 +43,10 @@ export default function StoriesOfHope() {
             STORIES OF HOPE
           </span>
 
-          <h2>
-            Every child deserves a chance to shine.
+          <h2 id="stories-hope-title">
+            Every person deserves a chance to shine.
             <br />
-            <span>Every small step creates a brighter tomorrow.</span>
+            <span>Every act of Seva creates a brighter tomorrow.</span>
           </h2>
         </motion.div>
 
