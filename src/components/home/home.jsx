@@ -4,6 +4,7 @@ import Challenges from "./challenge/ChallengeSection"
 import WhatweDO from "./whatwedo/WhatWeDo"
 import Ourprograms from "./programs/OurPrograms"
 import OurImapact from "./impact/OurImpact"
+import StoriesOfHope from "./stories/StoriesOfHope"
 export default function Home() {
   return (
     <main className="home">
@@ -13,6 +14,7 @@ export default function Home() {
         <WhatweDO />
         <Ourprograms />
         <OurImapact />
+        <StoriesOfHope />
     </main>
   );
 }
