@@ -5,6 +5,7 @@ import WhatweDO from "./whatwedo/WhatWeDo"
 import Ourprograms from "./programs/OurPrograms"
 import OurImapact from "./impact/OurImpact"
 import StoriesOfHope from "./stories/StoriesOfHope"
+import JoinMovement from "./join/JoinMovement"
 export default function Home() {
   return (
     <main className="home">
@@ -15,6 +16,7 @@ export default function Home() {
         <Ourprograms />
         <OurImapact />
         <StoriesOfHope />
+        <JoinMovement />
     </main>
   );
 }
