@@ -5,6 +5,7 @@ import { motion, useInView, useMotionValue, useTransform, animate } from "framer
 import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import "./OurImpact.css";
+import impactImg from "./impact.png";
 
 const stats = [
   { value: 25, suffix: "+", label: "Schools transformed" },
@@ -58,7 +59,7 @@ export default function ImpactStats() {
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
         >
          <img
-            src="https://res.cloudinary.com/dabeszxyj/image/upload/v1798011803/03_qin9dj.jpg"
+            src={impactImg.src}
             alt="Painted entrance of a Zilla Parishad primary school at Nimgaon Khandoba"
             loading="lazy"
           />

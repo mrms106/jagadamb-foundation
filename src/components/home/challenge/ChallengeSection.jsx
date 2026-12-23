@@ -5,6 +5,9 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import "./ChallengeSection.css";
+import C1 from "./images/c1.jpg"
+import waterimage from "./images/water.jpg"
+import skillsImage from './images/skills.jpg'
 
 
 const challenges = [
@@ -13,7 +16,7 @@ const challenges = [
     title: "Schools That Need Better Spaces",
     description:
       "Worn buildings and inadequate sanitation can make learning harder. We work on school transformation, infrastructure and toilet facilities to create safer, more welcoming places to learn.",
-    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798008994/c1_hlzyaz.jpg",
+    image: C1,
     alt: "New English School building at Nimgaon",
     imageSide: "left",
     tagline: "Every child deserves a better place to learn.",
@@ -23,7 +26,7 @@ const challenges = [
     title: "Water & Green Cover Under Pressure",
     description:
       "Healthy communities depend on water and nature. Through lake rejuvenation, plantation drives and conservation, we work to restore green cover and protect water resources.",
-    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798009001/water_nzov1g.jpg",
+    image: waterimage,
     alt: "Excavation work at a water body with a shallow pool of water",
     imageSide: "right",
     tagline: "Restoring nature, sustaining life.",
@@ -33,7 +36,7 @@ const challenges = [
     title: "Health, Skills & Livelihoods",
     description:
       "Limited access to healthcare and training can hold families back. We support cancer screening and ambulance services, strengthen women's Self-Help Groups and offer vocational skill development.",
-    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798008998/skills_bcxrwj.jpg",
+    image: skillsImage,
     alt: "Young men and women at a practical technical training session",
     imageSide: "left",
     tagline: "Building stronger, self-reliant communities.",

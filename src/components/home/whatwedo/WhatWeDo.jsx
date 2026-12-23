@@ -6,6 +6,9 @@ import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import "./WhatWeDo.css";
+import educationImage from './images/education.jpg'
+import helthCareImage from './images/healthcare.jpg'
+import skillsImage from './images/skills.jpg'
 
 const initiatives = [
   {
@@ -15,48 +18,48 @@ const initiatives = [
     subtitle: "& Sanitation",
     description:
       "We improve school infrastructure, classrooms and toilet facilities to create safe, welcoming learning environments for children.",
-    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798009188/education_lqj8ql.jpg",
+    image: educationImage,
     alt: "Newly built yellow school toilet block with washing taps",
     theme: "orange",
     link: "/our-work/education",
     linkText: "Explore our education work",
   },
+  // {
+  //   number: "02",
+  //   eyebrow: "ENVIRONMENT",
+  //   title: "Tree Plantation",
+  //   subtitle: "& Water Conservation",
+  //   description:
+  //     "Through plantation drives and lake rejuvenation, we work to restore green cover, protect water resources and support local biodiversity.",
+  //   image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798008762/04_gbio8w.jpg",
+  //   alt: "Young saplings at a tree plantation site",
+  //   theme: "yellow",
+  //   link: "/our-work/environment",
+  //   linkText: "Explore our environment work",
+  // },
   {
     number: "02",
-    eyebrow: "ENVIRONMENT",
-    title: "Tree Plantation",
-    subtitle: "& Water Conservation",
-    description:
-      "Through plantation drives and lake rejuvenation, we work to restore green cover, protect water resources and support local biodiversity.",
-    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798008762/04_gbio8w.jpg",
-    alt: "Young saplings at a tree plantation site",
-    theme: "yellow",
-    link: "/our-work/environment",
-    linkText: "Explore our environment work",
-  },
-  {
-    number: "03",
     eyebrow: "HEALTHCARE",
     title: "Community Healthcare",
     subtitle: "& Medical Support",
     description:
       "Our healthcare initiatives include cancer screening, ambulance support and donations of medical equipment to bring care closer to people.",
-    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798009190/healthcare_tuurig.jpg",
+    image: helthCareImage,
     alt: "Ambulance with a stretcher for patient transport",
     theme: "red",
     link: "/our-work/healthcare",
     linkText: "Explore our healthcare work",
   },
   {
-    number: "04",
+    number: "03",
     eyebrow: "LIVELIHOODS",
     title: "Women Empowerment",
     subtitle: "& Skill Development",
     description:
       "We help form and strengthen women's Self-Help Groups and support vocational training, employability and entrepreneurship.",
-    image: "/work/skills.jpg",
+    image: skillsImage,
     alt: "Participants attending a skill development session",
-    theme: "orange",
+    theme: "yellow",
     link: "/our-work/women-empowerment",
     linkText: "Explore our livelihood work",
   },

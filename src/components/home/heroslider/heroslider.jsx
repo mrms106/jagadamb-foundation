@@ -5,6 +5,11 @@ import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
+import oneimage from './images/03.jpg'
+import twoImage from "./images/01.jpg"
+import thirdImage from "./images/04.jpg"
+import FourthImage from "./images/02.jpg"
+
 import {
   ArrowRight,
   Play,
@@ -24,7 +29,7 @@ const slides = [
     ending: "Every Day",
     description:
       "Inspired by the vision of Hon. MP Dr. Amol Kolhe, we work towards an educated, healthy, self-reliant and environmentally conscious society.",
-    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798008585/03_cdsaf5.jpg",
+    image:oneimage,
     alt: "Smiling school children",
     primaryText: "Support Our Work",
     primaryLink: "/donate",
@@ -38,7 +43,7 @@ const slides = [
     ending: "for Children",
     description:
       "25+ schools transformed with improved infrastructure, sanitation facilities and more engaging learning spaces.",
-    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798008206/01_pxuias.jpg",
+    image: twoImage,
     alt: "Painted entrance of a Zilla Parishad primary school at Nimgaon Khandoba",
     primaryText: "Our Initiatives",
     primaryLink: "/our-work/education",
@@ -52,7 +57,7 @@ const slides = [
     ending: "Together",
     description:
       "50,000+ saplings planted and 5+ water bodies rejuvenated through environmental conservation work.",
-    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798008762/04_gbio8w.jpg",
+    image: thirdImage,
     alt: "Young saplings at a plantation site",
     primaryText: "Explore Our Work",
     primaryLink: "/our-work",
@@ -66,7 +71,7 @@ const slides = [
     ending: "Who Need It",
     description:
       "10,000+ people reached through cancer screening, ambulance support and healthcare equipment donations.",
-    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798008399/02_gqm6fg.jpg",
+    image: FourthImage,
     alt: "Medical team and community members at a health camp",
     primaryText: "Join Our Mission",
     primaryLink: "/get-involved/volunteer",

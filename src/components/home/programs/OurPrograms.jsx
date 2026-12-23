@@ -5,6 +5,9 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Plus, Minus } from "lucide-react";
 import "./OurPrograms.css";
+import sclImage from '../heroslider/images/01.jpg'
+import HelthCareImg from './images/helthcare.png'
+import reliefImg from './images/relief.png'
 const programs = [
   {
     number: "01",
@@ -12,7 +15,7 @@ const programs = [
     subtitle: "Transforming schools, shaping futures",
     description:
       "School transformation, infrastructure development, sanitation facilities and better learning environments for children.",
-    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798008206/01_pxuias.jpg",
+    image: sclImage,
     alt: "Newly built yellow school toilet block with washing taps",
     href: "/our-work/education",
     color: "#ef0e0e",
@@ -34,7 +37,7 @@ const programs = [
     subtitle: "Healthcare for all",
     description:
       "Cancer screening, ambulance support and healthcare equipment donations that bring medical help closer to communities.",
-    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798010796/helthcar01_tgyhqh.jpg",
+    image: HelthCareImg,
     alt: "Ambulance with a stretcher for patient transport",
     href: "/our-work/healthcare",
     color: "#f5b51b",
@@ -56,7 +59,7 @@ const programs = [
     subtitle: "Standing together in times of need",
     description:
       "COVID-19 relief, emergency assistance and community welfare initiatives for people who need support.",
-    image: "https://res.cloudinary.com/dabeszxyj/image/upload/v1798010541/5-relief_gbinxr.jpg",
+    image: reliefImg,
     alt: "Group gathered at a free hearing aid distribution programme",
     href: "/our-work/humanitarian-relief",
     color: "#ff9f1c",
@@ -369,7 +372,7 @@ export default function OurPrograms() {
                           }}
                         >
                           <img
-                            src={program.image}
+                            src={program.image.src ?? program.image}
                             alt={program.alt}
                             loading="lazy"
                           />
@@ -407,11 +410,11 @@ export default function OurPrograms() {
                 animate="animate"
                 exit="exit"
               >
-                <img
-                  src={currentProgram.image}
-                  alt={currentProgram.alt}
-                  loading="lazy"
-                />
+             <img
+                src={currentProgram.image.src ?? currentProgram.image}
+                alt={currentProgram.alt}
+                loading="lazy"
+              />
 
                 <div className="program-explorer-image-shade" />
 
