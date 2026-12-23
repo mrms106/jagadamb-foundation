@@ -1,4 +1,4 @@
-import { cacheLife } from "next/cache";
+
 import MapCard from "@/components/ui/MapCard";
 import { pages, projectLinks } from "@/content/navigation";
 import { ORG_NAME } from "@/content/site";
@@ -11,8 +11,7 @@ import "./Footer.css";
 
 // Cached so the page can be built ahead of time; refreshes about once a day.
 async function getCurrentYear() {
-  "use cache";
-  cacheLife("days");
+  
   return new Date().getFullYear();
 }
 

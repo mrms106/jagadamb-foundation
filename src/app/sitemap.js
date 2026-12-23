@@ -7,3 +7,4 @@ export default function sitemap() {
     url: `${siteConfig.url}${href === "/" ? "" : href}`,
   }));
 }
+export const dynamic = "force-static";

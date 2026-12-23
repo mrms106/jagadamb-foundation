@@ -6,3 +6,4 @@ export default function robots() {
     sitemap: `${siteConfig.url}/sitemap.xml`,
   };
 }
+export const dynamic = "force-static";
