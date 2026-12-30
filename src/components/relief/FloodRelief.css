@@ -1,0 +1,88 @@
+.flood-photo {
+  position: relative;
+  height: clamp(380px, 56vw, 720px);
+  overflow: hidden;
+}
+
+.flood-photo img {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.flood-photo svg {
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: 72%;
+}
+
+/* The nearest water has the colour of the next part of the page */
+
+.water-front {
+  fill: var(--cream);
+  transform: translate(calc(var(--p, 1) * 150px), calc(var(--p, 1) * 270px));
+}
+
+.water-back {
+  fill: #b98a55;
+  opacity: 0.8;
+  transform: translate(calc(var(--p, 1) * -90px + 90px), calc(var(--p, 1) * 270px));
+}
+
+.flood-text {
+  padding: clamp(28px, 4vw, 56px) 0 clamp(64px, 8vw, 110px);
+  background: var(--cream);
+}
+
+.flood-text .text {
+  margin-top: 14px;
+  font-size: 19px;
+}
+
+.flood-circle.cluster {
+  padding: 0;
+}
+
+.flood-circle .cluster-circle {
+  position: relative;
+  inset: auto;
+  width: min(420px, 100%);
+  margin-inline: auto;
+}
+
+.fodder {
+  margin-top: 34px;
+}
+
+.fodder h3 {
+  font-size: 27px;
+}
+
+.fodder p {
+  max-width: 48ch;
+  margin-top: 4px;
+  font-size: 18px;
+}
+
+@media (max-width: 700px) {
+  .flood-photo {
+    height: 118vw;
+  }
+
+  .flood-photo img {
+    object-position: 74% 50%;
+  }
+
+  .flood-photo svg {
+    width: 220%;
+  }
+
+  .flood-circle.cluster {
+    margin-inline: 0;
+  }
+
+  .flood-circle .cluster-circle {
+    width: 74vw;
+    margin-right: -10vw;
+  }
+}

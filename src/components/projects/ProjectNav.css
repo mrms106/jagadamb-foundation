@@ -34,8 +34,12 @@
   transition: transform 0.3s ease;
 }
 
-.project-nav a:hover::after {
+.project-nav a:is(:hover, [aria-current])::after {
   transform: none;
+}
+
+.project-nav [aria-current] {
+  color: var(--link);
 }
 
 .project-nav a:focus-visible {

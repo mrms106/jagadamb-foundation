@@ -12,6 +12,9 @@ export const contact = {
   region: "Maharashtra",
 };
 
+// Who made the website, shown at the end of the footer.
+export const developer = "Makardhwaj, Agnyte Digital";
+
 export const mapQuery = encodeURIComponent(contact.address);
 export const mapLink = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 

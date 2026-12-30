@@ -1,0 +1,49 @@
+.camps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 84px);
+}
+
+.camps-photos {
+  margin-top: 44px;
+}
+
+.camp {
+  padding: 24px 0;
+}
+
+.camp h3 {
+  font-size: clamp(25px, 2.2vw, 31px);
+}
+
+.camp p {
+  margin-top: 4px;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .camps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .camp h3 {
+    font-size: 30px;
+  }
+}
+
+/* The words slide out from under the line as it draws */
+
+@media (prefers-reduced-motion: no-preference) {
+  .camp > * {
+    transition: transform 0.8s 0.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s 0.1s ease;
+  }
+
+  .js .camp:not([data-in]) > * {
+    opacity: 0;
+    transform: translateX(-34px);
+  }
+}

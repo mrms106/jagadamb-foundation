@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { watchView } from "./watchView";
+import { markInView } from "./watchView";
 import "./motion.css";
 
 /**
- * Plays an effect from motion.css when the element comes into view.
+ * Plays an effect from motion.css every time the element comes into view.
  * effect: "sunrise" (photo opens), "rise" (moves up) or "rule" (line draws).
  * Everything is visible without JavaScript.
  */
@@ -19,10 +19,7 @@ export default function InView({
 }) {
   const ref = useRef(null);
 
-  useEffect(() => {
-    const element = ref.current;
-    return watchView(element, (isIn) => element.toggleAttribute("data-in", isIn));
-  }, []);
+  useEffect(() => markInView(ref.current), []);
 
   return (
     <Tag

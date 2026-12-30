@@ -42,6 +42,23 @@
   font-variant-numeric: tabular-nums;
 }
 
+.project-facts {
+  max-width: 62ch;
+  margin-top: 26px;
+}
+
+.project-facts li {
+  padding: 12px 0;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.project-more {
+  margin-top: 16px;
+}
+
 .project-photos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
@@ -89,5 +106,83 @@
 @media (max-width: 800px) {
   .project-head {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Phones: large type, and photos to swipe instead of a long column */
+
+@media (max-width: 700px) {
+  .project-head {
+    margin-bottom: 36px;
+  }
+
+  .project-head .title {
+    font-size: clamp(38px, 11vw, 54px);
+  }
+
+  .project-stats dd {
+    font-size: clamp(52px, 15vw, 76px);
+    line-height: 1.05;
+  }
+
+  .project-photos {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    margin-inline: calc(50% - 50vw);
+  }
+
+  .project-photos li {
+    flex: 0 0 76vw;
+    scroll-snap-align: center;
+  }
+
+  .project-photos .photo {
+    aspect-ratio: 1 / 1.08;
+    border-radius: 6px 96px 6px 6px;
+  }
+
+  .project-photos li:nth-child(2) {
+    flex-basis: 64vw;
+  }
+
+  .project-photos li:nth-child(2) .photo {
+    border-radius: 32vw 32vw 6px 6px;
+  }
+
+  .project-photos li:nth-child(3) .photo {
+    aspect-ratio: 1 / 0.86;
+    border-radius: 96px 6px 6px 6px;
+  }
+
+  /* A single photo fills the width */
+
+  .project-photos li:only-child {
+    flex-basis: 100%;
+  }
+
+  .project-photos li:only-child .photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .project-empty {
+    display: block;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+  }
+
+  .project-empty p {
+    margin-bottom: 18px;
+    font-size: 25px;
+    line-height: 1.35;
+  }
+}
+
+/* Phones: one warm background, as on the other pages */
+
+@media (max-width: 700px) {
+  .project:nth-of-type(odd) {
+    background: var(--paper);
   }
 }

@@ -1,15 +1,16 @@
 import Photo from "@/components/motion/Photo";
+import SwipeRow from "@/components/motion/SwipeRow";
 import SectionIntro from "@/components/ui/SectionIntro";
 import { fieldPhotos } from "@/content/home";
 import "./FromTheField.css";
 
-/** Four photos of the foundation's own work. */
+/** Four photos of the foundation's own work. On phones they are swiped. */
 export default function FromTheField() {
   return (
     <section className="field" aria-labelledby="field-title">
       <div className="wrap">
         <SectionIntro center id="field-title" title="Seen *on the ground*" />
-        <ul className="field-grid">
+        <SwipeRow className="field-grid" aria-labelledby="field-title">
           {fieldPhotos.map(({ photo, caption }) => (
             <li key={caption}>
               <figure>
@@ -18,7 +19,7 @@ export default function FromTheField() {
               </figure>
             </li>
           ))}
-        </ul>
+        </SwipeRow>
       </div>
     </section>
   );

@@ -162,3 +162,24 @@
     transform-origin: 0 50%;
   }
 }
+
+/* Phones: larger words, each swinging out from the branch */
+
+@media (max-width: 700px) {
+  .branch {
+    overflow-x: clip;
+  }
+
+  .branch-marathi {
+    font-size: clamp(31px, 9vw, 40px);
+    line-height: 1.2;
+  }
+
+  .branch-title {
+    font-size: 17px;
+  }
+
+  .js .branch li:not([data-on]) a {
+    transform: translateX(-24px) rotate(-14deg) scale(0);
+  }
+}

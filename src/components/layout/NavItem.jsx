@@ -6,6 +6,7 @@ export default function NavItem({
   label,
   href,
   links,
+  turn,
   isActive,
   isExpanded,
   onToggle,
@@ -15,7 +16,7 @@ export default function NavItem({
 
   if (!links) {
     return (
-      <li>
+      <li style={{ "--turn": turn }}>
         <Link
           href={href}
           className={className}
@@ -29,7 +30,10 @@ export default function NavItem({
   }
 
   return (
-    <li className={`has-dropdown ${isExpanded ? "expanded" : ""}`}>
+    <li
+      className={`has-dropdown ${isExpanded ? "expanded" : ""}`}
+      style={{ "--turn": turn }}
+    >
       <button
         type="button"
         className={className}

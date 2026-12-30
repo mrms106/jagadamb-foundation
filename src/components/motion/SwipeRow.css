@@ -1,0 +1,78 @@
+/* On large screens this is a plain list. On phones it is a row to swipe, with
+   a sun on a line below it that shows how far along the row is. */
+
+.swipe-track {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .swipe-row {
+    padding-inline: 6%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .swipe-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .swipe-row:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .swipe-track {
+    --dot: 16px;
+
+    position: relative;
+    display: block;
+    width: 132px;
+    height: var(--dot);
+    margin: 20px auto 0;
+  }
+
+  .swipe-track::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 1px) 0 auto;
+    height: 2px;
+    background: var(--saffron);
+  }
+
+  .swipe-track::after {
+    content: "";
+    position: absolute;
+    width: var(--dot);
+    height: var(--dot);
+    background: var(--flag);
+    border-radius: 50%;
+    transform: translateX(calc(var(--swipe, 0) * (132px - var(--dot))));
+  }
+}
+
+@media (max-width: 700px) {
+  .swipe-track[data-still] {
+    display: none;
+  }
+}
+
+/* The photos move inside their frames while the row is swiped */
+
+@supports (animation-timeline: view()) {
+  @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+    .swipe-row .photo-drift {
+      animation: swipeDrift linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@keyframes swipeDrift {
+  from {
+    transform: scale(1.24) translateX(-8%);
+  }
+  to {
+    transform: scale(1.24) translateX(8%);
+  }
+}

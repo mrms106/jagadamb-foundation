@@ -60,3 +60,43 @@
     padding: 22px;
   }
 }
+
+/* Phones: the last number runs from edge to edge */
+
+@media (max-width: 700px) {
+  .stat-value {
+    font-size: clamp(34px, 11.6vw, 60px);
+  }
+
+  .stat-wide {
+    display: block;
+    margin-inline: calc(50% - 50vw);
+    padding: 40px 5vw 44px;
+    border-radius: 0 64px 0 0;
+  }
+
+  .stat-wide .stat-value {
+    font-size: clamp(64px, 20vw, 100px);
+    line-height: 1;
+  }
+
+  .stat-wide .stat-label {
+    max-width: 17em;
+    margin-top: 10px;
+    font-size: 19px;
+    line-height: 1.45;
+  }
+}
+
+/* Numbers grow out of the line above them */
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .stat > .stat-value {
+    transform-origin: 0 0;
+    transition: transform 0.9s var(--delay) cubic-bezier(0.34, 1.4, 0.5, 1);
+  }
+
+  .js .stat:not([data-in]) > .stat-value {
+    transform: translateY(-30px) scale(0.4);
+  }
+}

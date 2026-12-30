@@ -188,3 +188,49 @@
     width: 100%;
   }
 }
+
+/* Phones: the form stands on the page, without a card around it */
+
+@media (max-width: 700px) {
+  .form {
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .form-field > label,
+  .form-field > legend {
+    font-size: 17px;
+  }
+
+  .form-field > :is(input, select, textarea) {
+    min-height: 56px;
+    background: var(--white);
+    font-size: 17px;
+  }
+
+  .form-choices span {
+    padding: 11px 18px;
+    background: var(--white);
+    font-size: 16px;
+  }
+
+  .form-choices input:checked + span {
+    background: var(--link);
+  }
+
+  .form-check {
+    padding: 6px 0;
+    font-size: 16px;
+  }
+
+  .form-check input {
+    width: 26px;
+    height: 26px;
+  }
+
+  .form > .button {
+    min-height: 56px;
+  }
+}

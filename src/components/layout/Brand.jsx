@@ -18,7 +18,7 @@ export default function Brand({ size, tagline, className = "", onClick }) {
         width={size}
         height={size}
         loading="eager"
-        sizes={`${size}px`}
+        unoptimized
       />
       <span className="brand-text">
         <span className="brand-name">

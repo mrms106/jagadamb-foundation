@@ -40,3 +40,16 @@
 .page-main {
   position: relative;
 }
+
+/* Things that slide in from the side never make a phone page wider */
+
+@media (max-width: 700px) {
+  .page-main {
+    overflow-x: clip;
+  }
+
+  /* White next to the warm paper colour looks like a mistake on a phone */
+  .section-white {
+    background: var(--paper);
+  }
+}

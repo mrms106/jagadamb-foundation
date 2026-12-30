@@ -66,3 +66,52 @@
     grid-column: 1 / 3;
   }
 }
+
+/* Phones: photos of different sizes to swipe through */
+
+@media (max-width: 700px) {
+  .field-grid {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    margin-inline: calc(50% - 50vw);
+  }
+
+  .field-grid li {
+    flex: 0 0 56vw;
+    scroll-snap-align: center;
+  }
+
+  .field-grid li:first-child {
+    flex-basis: 76vw;
+  }
+
+  .field-grid li:last-child {
+    flex-basis: 84vw;
+  }
+
+  .field-grid .photo {
+    flex: none;
+    height: 78vw;
+    border-radius: 28vw 28vw 6px 6px;
+  }
+
+  .field-grid li:first-child .photo {
+    height: 102vw;
+    border-radius: 6px 96px 6px 6px;
+  }
+
+  .field-grid li:nth-child(3) .photo {
+    height: 92vw;
+    border-radius: 6px;
+  }
+
+  .field-grid li:last-child .photo {
+    height: 66vw;
+    border-radius: 96px 6px 6px 6px;
+  }
+
+  .field-grid figcaption {
+    font-size: 16px;
+  }
+}

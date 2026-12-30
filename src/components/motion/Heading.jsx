@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef } from "react";
-import { watchView } from "./watchView";
+import { markInView, watchView } from "./watchView";
 import "./motion.css";
 
 /** "How we can *begin*" becomes [{word, accent}], with *starred* words accented. */
@@ -15,7 +15,7 @@ function toWords(text) {
 }
 
 /**
- * A heading that appears line by line.
+ * A heading that appears line by line, every time it comes into view.
  * Put stars around the words to highlight: text="How we can *begin*".
  * Use onLoad for the first heading of a page, so it never waits for scripts.
  */
@@ -29,8 +29,16 @@ export default function Heading({
   const ref = useRef(null);
 
   useEffect(() => {
-    if (onLoad) return;
     const element = ref.current;
+
+    // It has already played once, in CSS. Away hides it until it comes back.
+    if (onLoad) {
+      return watchView(element, (isIn) => {
+        element.toggleAttribute("data-away", !isIn);
+        if (!isIn) element.toggleAttribute("data-again", true);
+      });
+    }
+
     const words = [...element.querySelectorAll(".word")];
 
     // Words that sit on the same line move together.
@@ -49,9 +57,7 @@ export default function Heading({
 
     const resize = new ResizeObserver(findLines);
     resize.observe(element);
-    const stop = watchView(element, (isIn) =>
-      element.toggleAttribute("data-in", isIn)
-    );
+    const stop = markInView(element);
     return () => {
       resize.disconnect();
       stop();

@@ -26,3 +26,10 @@
 .js .belief-text [data-step]:not([data-on]) {
   color: #dfc0b3;
 }
+
+@media (max-width: 700px) {
+  .belief-text {
+    font-size: clamp(33px, 9.4vw, 44px);
+    line-height: 1.22;
+  }
+}

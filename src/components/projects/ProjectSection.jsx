@@ -1,13 +1,17 @@
+import { ArrowRight } from "lucide-react";
 import CountUp from "@/components/motion/CountUp";
 import Heading from "@/components/motion/Heading";
+import InView from "@/components/motion/InView";
 import Photo from "@/components/motion/Photo";
+import SwipeRow from "@/components/motion/SwipeRow";
 import Button from "@/components/ui/Button";
 import BeforeAfter from "./BeforeAfter";
 import "./ProjectSection.css";
 
 /** One area of work: text, numbers, before/after pairs and photos. */
 export default function ProjectSection({ project }) {
-  const { id, title, tagline, description, stats, comparisons, photos } = project;
+  const { id, title, tagline, description, stats, facts, more, comparisons, photos } =
+    project;
 
   return (
     <section id={id} className="project" aria-labelledby={`${id}-title`}>
@@ -31,6 +35,22 @@ export default function ProjectSection({ project }) {
                 ))}
               </dl>
             )}
+            {facts && (
+              <ul className="project-facts">
+                {facts.map((fact) => (
+                  <InView as="li" effect="rule" key={fact}>
+                    {fact}
+                  </InView>
+                ))}
+              </ul>
+            )}
+            {more && (
+              <div className="project-more">
+                <Button href={more[1]} Icon={ArrowRight}>
+                  {more[0]}
+                </Button>
+              </div>
+            )}
           </div>
         </div>
 
@@ -39,7 +59,7 @@ export default function ProjectSection({ project }) {
         ))}
 
         {photos && (
-          <ul className="project-photos">
+          <SwipeRow className="project-photos" aria-label={`Photos: ${title}`}>
             {photos.map(({ photo, caption }) => (
               <li key={caption}>
                 <figure>
@@ -51,7 +71,7 @@ export default function ProjectSection({ project }) {
                 </figure>
               </li>
             ))}
-          </ul>
+          </SwipeRow>
         )}
 
         {!photos && !comparisons && (

@@ -13,7 +13,7 @@ export default function SiteLoader() {
           width={160}
           height={160}
           loading="eager"
-          sizes="160px"
+          unoptimized
         />
       </span>
       <span className="site-loader-name">{ORG_NAME}</span>

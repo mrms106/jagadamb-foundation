@@ -1,0 +1,40 @@
+.people {
+  margin-top: 26px;
+}
+
+.people li {
+  padding: 18px 0;
+}
+
+.people h3 {
+  color: var(--link);
+  font-size: clamp(25px, 2.3vw, 32px);
+}
+
+.people p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .people h3 {
+    font-size: 38px;
+  }
+}
+
+/* The name comes from one side and its words from the other */
+
+@media (prefers-reduced-motion: no-preference) {
+  .people li > * {
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+  }
+
+  .js .people li:not([data-in]) > * {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  .js .people li:not([data-in]) > h3 {
+    transform: translateX(-60px);
+  }
+}

@@ -1,6 +1,8 @@
 import AreaList from "@/components/about/AreaList";
 import BeliefBand from "@/components/about/BeliefBand";
 import Inspiration from "@/components/about/Inspiration";
+import People from "@/components/about/People";
+import Places from "@/components/about/Places";
 import StorySteps from "@/components/about/StorySteps";
 import JoinMovement from "@/components/home/join/JoinMovement";
 import PageMain from "@/components/layout/PageMain";
@@ -13,7 +15,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "About Us",
   description:
-    "Jagdamb Social Foundation is inspired by the vision of Hon. MP Dr. Amol Kolhe and works for an educated, healthy, self-reliant and environmentally conscious society.",
+    "An NGO in Baramati, established in 2020 and inspired by Hon. MP Dr. Amol Kolhe. Our work has reached Junnar, Khed, Ambegaon, Shirur, Hadapsar, Bhosari and Sangli.",
   path: "/about",
   preview: "about",
   previewAlt: "Painted entrance of a village primary school beside the Jagdamb logo",
@@ -31,8 +33,10 @@ export default function AboutPage() {
       />
       <StorySteps />
       <BeliefBand />
+      <People />
       <Inspiration />
       <AreaList />
+      <Places />
       <section
         id="impact"
         className="section section-white"

@@ -126,17 +126,85 @@
   }
 }
 
+/* Phones: each area fills the screen in its own colour, and its photo comes up
+   from the lower edge like a sun. The next area slides over it. */
+
 @media (max-width: 700px) {
+  .what-we-do {
+    padding-bottom: 0;
+  }
+
+  .initiatives {
+    gap: 0;
+    width: auto;
+  }
+
   .initiative {
-    grid-template-columns: 1fr;
-    border-top-right-radius: 48px;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 64px);
+    border-radius: 0 64px 0 0;
   }
 
   .initiative-text {
-    padding: 34px 24px 28px;
+    align-self: auto;
+    padding: 40px 8% 26px;
+  }
+
+  .initiative h3 {
+    font-size: clamp(34px, 10.4vw, 48px);
+  }
+
+  .initiative p {
+    margin-top: 16px;
+    line-height: 1.6;
+  }
+
+  .initiative-link {
+    margin-top: 16px;
   }
 
   .initiative-photo {
-    aspect-ratio: 4 / 3;
+    flex: 1;
+    min-height: 200px;
+    border-radius: 50% 50% 0 0 / 110px 110px 0 0;
+  }
+}
+
+/* Slide over each other only where a whole area fits on the screen */
+
+@media (min-width: 350px) and (max-width: 700px) and (min-height: 40em) {
+  .initiative {
+    position: sticky;
+    top: 64px;
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .initiative-photo {
+    transition: clip-path 1.2s cubic-bezier(0.3, 0.7, 0.3, 1);
+    clip-path: circle(150% at 50% 100%);
+  }
+
+  .js .initiative-photo:not([data-in]) {
+    clip-path: circle(70% at 50% 100%);
+  }
+
+  .initiative-photo img {
+    transition-duration: 1.6s;
+  }
+
+  .js .initiative-photo:not([data-in]) img {
+    transform: scale(1.25);
+  }
+}
+
+@media (max-width: 700px) {
+  .initiative-orange {
+    background: #f08432;
+  }
+
+  .initiative-yellow {
+    background: #ffcb63;
   }
 }

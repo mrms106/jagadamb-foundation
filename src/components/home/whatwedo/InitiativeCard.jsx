@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import InView from "@/components/motion/InView";
 
-/** A coloured card. On large screens the cards stack on each other. */
+/** One area in its own colour. The areas slide over each other while scrolling. */
 export default function InitiativeCard({ theme, title, subtitle, text, photo, link }) {
   return (
     <article className={`initiative initiative-${theme}`}>
@@ -18,14 +19,14 @@ export default function InitiativeCard({ theme, title, subtitle, text, photo, li
           </span>
         </Link>
       </div>
-      <div className="initiative-photo">
+      <InView effect="sun" className="initiative-photo">
         <Image
           src={photo.image}
           alt={photo.alt}
           fill
           sizes="(max-width: 700px) 92vw, 46vw"
         />
-      </div>
+      </InView>
     </article>
   );
 }

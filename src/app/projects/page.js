@@ -8,9 +8,9 @@ import { projects } from "@/content/projects";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Our Projects",
+  title: "Our Projects in Maharashtra",
   description:
-    "See the work of Jagdamb Social Foundation: school transformation, plantation, lake rejuvenation, ambulance support, skill training, Self-Help Groups and relief.",
+    "School transformation, tree plantation, lake rejuvenation, ambulance support, skill training, Self-Help Groups and relief work, with photos from the field.",
   path: "/projects",
   preview: "projects",
   previewAlt: "A repainted school building beside the Jagdamb logo",

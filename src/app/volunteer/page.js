@@ -6,9 +6,9 @@ import { photos } from "@/content/photos";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Become a Volunteer",
+  title: "Volunteer With Us",
   description:
-    "Volunteer with Jagdamb Social Foundation in education, environment, healthcare, skill development, women empowerment and relief work. Fill in the form to join.",
+    "Give your time to schools, plantation, health camps, skill training, women empowerment or relief work. Fill in the short form and join as a volunteer.",
   path: "/volunteer",
   preview: "volunteer",
   previewAlt: "Young saplings on open land beside the Jagdamb logo",

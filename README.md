@@ -1,6 +1,6 @@
 # Jagdamb Social Foundation website
 
-The website of Jagdamb Social Foundation (जगदंब प्रतिष्ठान), an NGO in Baramati, Maharashtra. The foundation works in education, environment, women empowerment, skill development, healthcare and humanitarian relief.
+The website of Jagdamb Social Foundation (जगदंब प्रतिष्ठान), an NGO in Baramati, Maharashtra, established in 2020. The foundation works in education, environment, women empowerment, skill development, healthcare and humanitarian relief.
 
 ![Preview of the website](public/previews/home.jpg)
 
@@ -11,11 +11,13 @@ The website of Jagdamb Social Foundation (जगदंब प्रतिष्�
 | Home | The foundation's work, six areas and results |
 | About Us | Why the foundation exists and who inspires it |
 | Projects | Photos of the work, with before and after comparisons |
+| Health | Jagdamb Arogya screening, the Arogya Card, blood donation and health camps |
+| Relief | Work during COVID-19 and the Sangli floods |
 | CSR | How companies can partner with the foundation |
 | Volunteer | A form to join as a volunteer |
 | Contact | Phone, email, address and a message form |
 
-As you scroll, a saffron line grows down the side of the page. It adds a leaf at each section and ends in the sun from the foundation's logo. The site works by keyboard, follows the reduced-motion setting and stays readable without JavaScript.
+As you scroll, a saffron line grows down the side of the page. It adds a leaf at each section and ends in the sun from the foundation's logo. The page ends at a row of hills that rise behind the footer. The site works by keyboard, follows the reduced-motion setting and stays readable without JavaScript.
 
 ## Built with
 
@@ -39,8 +41,10 @@ To check the version that goes live:
 
 ```bash
 npm run build
-npm start
+npx serve out
 ```
+
+`npm run build` makes the `out` folder. The site needs no server program: upload everything inside `out`, including the hidden `.htaccess` file.
 
 ## Settings
 
@@ -68,7 +72,7 @@ Until the key is set, the forms say they are not connected and offer email and p
 
 ## Change the site
 
-[README-FILES.md](README-FILES.md) lists what every file does and where to change words, photos and numbers.
+[README-FILES.md](src/README-FILES.md) lists what every file does and where to change words, photos and numbers.
 
 ## Contact
 

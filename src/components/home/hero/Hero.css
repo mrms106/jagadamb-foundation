@@ -264,3 +264,56 @@
     display: none !important;
   }
 }
+
+/* Phones: a taller photo, and each new one opens like a rising sun */
+
+@media (max-width: 700px) {
+  .jag-hero {
+    --hero-cream: var(--paper);
+  }
+
+  /* A round lower corner with an amber edge, as on the pages of the profile */
+
+  .jag-hero-media {
+    height: clamp(260px, 44svh, 430px);
+    border-bottom: 9px solid var(--sun);
+    border-left: 9px solid var(--sun);
+    border-radius: 0 0 0 46vw;
+  }
+
+  .jag-hero-media::after {
+    display: none;
+  }
+
+  .jag-hero-inner {
+    padding: 26px 0 30px;
+  }
+
+  .jag-hero-title {
+    font-size: clamp(39px, 11.4vw, 60px);
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .jag-hero-photo {
+    transition: opacity 0.3s ease 0.9s;
+  }
+
+  .jag-hero-photo.is-active {
+    z-index: 1;
+    transition: none;
+  }
+
+  .jag-hero-photo.is-active:not(:first-child) {
+    animation: heroSunrise 1.2s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  }
+}
+
+@keyframes heroSunrise {
+  from {
+    clip-path: circle(0% at 50% 100%);
+  }
+  to {
+    clip-path: circle(130% at 50% 100%);
+  }
+}

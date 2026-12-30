@@ -83,3 +83,90 @@
     padding: 24px 22px;
   }
 }
+
+/* Phones: no sheet. Each area is a band from edge to edge, and the bands get
+   warmer on the way down, like a sunrise. */
+
+@media (max-width: 700px) {
+  .partner-areas {
+    display: block;
+    margin-inline: calc(50% - 50vw);
+    padding-bottom: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .partner-areas li {
+    --band: #fffdf8;
+
+    position: relative;
+  }
+
+  .partner-areas li:nth-child(2) {
+    --band: #fff6e2;
+  }
+
+  .partner-areas li:nth-child(3) {
+    --band: #ffeecb;
+  }
+
+  .partner-areas li:nth-child(4) {
+    --band: #ffe5b2;
+  }
+
+  .partner-areas li:nth-child(5) {
+    --band: #ffdc9a;
+  }
+
+  .partner-areas li:nth-child(6) {
+    --band: #ffd281;
+  }
+
+  .partner-areas li + li {
+    margin-top: -56px;
+  }
+
+  .partner-area {
+    padding: 34px 6% 84px;
+    background: var(--band);
+    border-radius: 0 56px 0 0;
+  }
+
+  .partner-areas li:last-child .partner-area {
+    padding-bottom: 38px;
+  }
+
+  .partner-area::before {
+    display: none;
+  }
+
+  .partner-area h3 {
+    font-size: 32px;
+  }
+
+  .partner-area p {
+    margin: 8px 0 14px;
+    font-size: 17px;
+  }
+
+  .partner-area span {
+    color: var(--link-dark);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+    .partner-area h3 {
+      animation: bandTitle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+  }
+}
+
+@keyframes bandTitle {
+  from {
+    transform: translateX(38vw);
+  }
+}

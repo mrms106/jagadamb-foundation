@@ -55,3 +55,18 @@
     position: static;
   }
 }
+
+/* Phones: the areas sit two by two, so the form is not far down */
+
+@media (max-width: 700px) {
+  .volunteer-aside ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 18px;
+  }
+
+  .volunteer-aside li span {
+    display: block;
+    line-height: 1.4;
+  }
+}

@@ -2,6 +2,8 @@
    MOTION
    The "js" class is set by the start-up script in layout.js. Nothing is
    hidden without it, and it is removed again if the page's scripts fail.
+   Effects play every time: data-in is set while something is on the screen,
+   data-above when it left at the top, so it can come back from there.
 ========================================= */
 
 .title {
@@ -39,6 +41,10 @@
   transition-delay: calc(var(--line, 0) * 110ms);
 }
 
+.js .lines[data-above] .word > * {
+  transform: translateY(-115%);
+}
+
 .js .lines[data-in] .word > * {
   transform: none;
 }
@@ -48,9 +54,33 @@
   animation-delay: calc(var(--load-wait, 0s) + var(--line, 0) * 90ms);
 }
 
+/* When the visitor comes back to it, it plays again without waiting */
+
+.lines-load[data-again] {
+  --load-wait: 0s;
+}
+
+.lines-load[data-away] .word > * {
+  animation: none;
+  transform: translateY(115%);
+}
+
 @keyframes lineUp {
   from {
     transform: translateY(115%);
+  }
+}
+
+/* Phones: the text under a heading follows it */
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .lines + .text {
+    transition: opacity 0.6s ease 0.25s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+  }
+
+  .js .lines:not([data-in]) + .text {
+    opacity: 0;
+    transform: translateX(34px);
   }
 }
 
@@ -62,6 +92,10 @@
   transition:
     opacity 0.6s ease var(--delay),
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay);
+}
+
+.js .fx-rise[data-above] {
+  transform: translateY(-24px);
 }
 
 .js .fx-rise[data-in] {
@@ -121,7 +155,7 @@
   .js .photo-open {
     --sun-size: 34%;
     mask-image: radial-gradient(
-      circle farthest-corner at 50% 100%,
+      circle farthest-corner at 50% var(--sun-from, 100%),
       #000 calc(var(--sun-size) - 14%),
       transparent var(--sun-size)
     );
@@ -130,6 +164,10 @@
 
   .js [data-in] > .photo-open {
     --sun-size: 116%;
+  }
+
+  .js [data-above] > .photo-open {
+    --sun-from: 0%;
   }
 }
 
@@ -175,9 +213,10 @@
   .js .fx-rise,
   .js .photo-open,
   .js .fx-rule::before,
-  .js .lines .word > * {
-    opacity: 1;
-    transform: none;
+  .js .lines .word > *,
+  .lines-load .word > * {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .js .photo-open {

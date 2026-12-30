@@ -6,7 +6,7 @@
 ========================================= */
 
 .program-explorer {
-  --program-red: #ef0e0e;
+  --program-red: var(--highlight);
   --program-saffron: #ffae18;
   --program-orange: #f26522;
   --program-light-saffron: #d99a32;
@@ -590,5 +590,139 @@
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================
+   PHONES: larger text, photo from edge to edge
+========================================= */
+
+@media (max-width: 700px) {
+  .program-explorer {
+    --edge: 18px;
+    --program-red: var(--highlight);
+    --program-bg: var(--paper);
+  }
+
+  .program-explorer-header > p,
+  .program-explorer-details-inner p {
+    color: var(--body);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .program-explorer-title {
+    font-size: 20px;
+  }
+
+  .program-explorer-item.is-active .program-explorer-title,
+  .program-explorer-trigger:hover .program-explorer-title,
+  .program-explorer-subtitle {
+    color: var(--link) !important;
+  }
+
+  .program-explorer-subtitle,
+  .program-explorer-link {
+    font-size: 15px;
+  }
+
+  .program-explorer-link {
+    margin-top: 12px;
+    padding: 10px 0;
+  }
+
+  .program-explorer-footnote {
+    font-size: 11px;
+  }
+
+  .program-explorer-details {
+    margin-inline: calc(var(--edge) * -1);
+  }
+
+  .program-explorer-details-inner {
+    padding: 0 var(--edge) 6px calc(var(--edge) + 40px);
+  }
+
+  .program-explorer-mobile-image {
+    height: 74vw;
+    border-radius: 0 38vw 0 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .program-explorer {
+    --edge: 14px;
+  }
+
+  .program-explorer-title {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .program-explorer-mobile-image img {
+    animation: programPhoto 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes programPhoto {
+  from {
+    transform: translateX(-30%) scale(1.3);
+  }
+}
+
+/* =========================================
+   LARGER SCREENS: text that is easy to read
+========================================= */
+
+@media (min-width: 701px) {
+  .program-explorer-eyebrow {
+    font-size: 15px;
+    letter-spacing: 1.6px;
+  }
+
+  .program-explorer-header > p {
+    color: var(--body);
+    font-size: 19px;
+  }
+
+  .program-explorer-number {
+    color: var(--body);
+    font-size: 16px;
+  }
+
+  .program-explorer-title {
+    font-size: clamp(22px, 2.2vw, 30px);
+  }
+
+  .program-explorer-item.is-active .program-explorer-title,
+  .program-explorer-trigger:hover .program-explorer-title,
+  .program-explorer-subtitle {
+    color: var(--link) !important;
+  }
+
+  .program-explorer-subtitle {
+    font-size: 18px;
+  }
+
+  .program-explorer-details-inner p {
+    color: var(--body);
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .program-explorer-link {
+    padding: 8px 0;
+    font-size: 17px;
+  }
+
+  .program-explorer-footnote {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  .program-explorer-image-caption {
+    font-size: 15px;
+    letter-spacing: 0.8px;
   }
 }

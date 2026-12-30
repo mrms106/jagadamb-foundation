@@ -1,0 +1,88 @@
+.blood {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  background: var(--ivory);
+}
+
+.blood-photo {
+  min-height: 520px;
+  border-radius: 0 160px 0 0;
+}
+
+.blood-text {
+  display: grid;
+  grid-template-columns: clamp(120px, 14vw, 200px) 1fr;
+  align-items: center;
+  gap: clamp(24px, 3.5vw, 54px);
+  padding: 60px 6vw 60px clamp(28px, 4.5vw, 72px);
+}
+
+.drop-empty {
+  fill: var(--white);
+}
+
+.drop-level {
+  fill: var(--highlight);
+  transform: translate(calc(var(--p, 1) * 50px), calc((1 - var(--p, 1)) * 132px - 30px));
+}
+
+.drop-edge {
+  fill: none;
+  stroke: var(--highlight);
+  stroke-width: 3;
+}
+
+.blood dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  margin-top: 22px;
+}
+
+.blood dt {
+  font-size: 19px;
+}
+
+.blood dd {
+  color: var(--highlight);
+  font-size: clamp(54px, 6vw, 88px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .blood {
+    grid-template-columns: 1fr;
+  }
+
+  .blood-photo {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Phones: the drop hangs over the lower edge of the photo */
+
+@media (max-width: 700px) {
+  .blood-photo {
+    border-radius: 0 44vw 0 0;
+  }
+
+  .blood-text {
+    display: block;
+    padding: 0 5% 64px;
+  }
+
+  .blood-drop {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 38vw;
+    margin: -25vw 0 24px auto;
+  }
+
+  .blood dd {
+    font-size: 21vw;
+  }
+}

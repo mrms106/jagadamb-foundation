@@ -43,3 +43,48 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Phones: the page ends with the sun coming up */
+
+@media (max-width: 700px) {
+  .join {
+    position: relative;
+    isolation: isolate;
+    padding-bottom: 62vw;
+    overflow: clip;
+  }
+
+  .join::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: calc(100% - 46vw);
+    left: 50%;
+    width: 112vw;
+    height: 112vw;
+    margin-left: -56vw;
+    background: var(--sun);
+    border-radius: 50%;
+    box-shadow: 0 0 0 7vw rgba(251, 174, 28, 0.28), 0 0 0 15vw rgba(251, 174, 28, 0.14);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+    .join {
+      view-timeline: --join block;
+    }
+
+    .join::after {
+      animation: joinSun linear both;
+      animation-timeline: --join;
+      animation-range: contain 0% exit 40%;
+    }
+  }
+}
+
+@keyframes joinSun {
+  from {
+    transform: translateY(64vw);
+  }
+}

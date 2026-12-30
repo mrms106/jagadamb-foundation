@@ -15,6 +15,18 @@ Google can take from a few days to a few weeks to show new pages.
 
 The thank-you page is left out of the sitemap and marked "noindex", so Google does not list it.
 
+## Logo, name and page links in the Google result
+
+Google decides by itself when to show the logo, the site name and the links to inner pages (sitelinks). Nobody can switch them on. The website already has what Google asks for: a square logo icon, the site name in the page data, a short title for each page, its own description for each page, and links between all pages.
+
+What helps most:
+
+- Upload the newest version, then do steps 7 and 8 above for every page in the menu.
+- Use the same name, "Jagdamb Social Foundation", on Google Maps, Facebook, Instagram and other sites, and link them to the website.
+- People see the links mostly when they search for the foundation's name.
+
+More from Google: [sitelinks](https://developers.google.com/search/docs/appearance/sitelinks), [site names](https://developers.google.com/search/docs/appearance/site-names), [logo icon](https://developers.google.com/search/docs/appearance/favicon-in-search).
+
 ## Check link previews
 
 Previews work only after the site is live, because WhatsApp, Facebook, LinkedIn and X must be able to open the pictures.

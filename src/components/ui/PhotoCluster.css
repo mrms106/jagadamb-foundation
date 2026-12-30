@@ -1,0 +1,163 @@
+.cluster {
+  position: relative;
+  padding-bottom: clamp(70px, 8vw, 110px);
+}
+
+/* A field of dots behind one corner, from the printed profile */
+
+.cluster::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: 34%;
+  height: 46%;
+  background: radial-gradient(circle, var(--saffron) 2.5px, transparent 3px) 0 0 / 18px 18px;
+}
+
+.cluster-main {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px 110px 6px 6px;
+  overflow: hidden;
+  background: #e9dfc8;
+}
+
+.cluster-main img,
+.cluster-circle img {
+  object-fit: cover;
+}
+
+.cluster-circle {
+  position: absolute;
+  bottom: 0;
+  left: 6%;
+  width: 34%;
+  aspect-ratio: 1;
+}
+
+.cluster-circle + .cluster-circle {
+  left: 45%;
+  bottom: 4%;
+  width: 26%;
+}
+
+.cluster-circle > div {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+/* The scans of the booklet have a ring of their own: keep it out of view */
+
+.cluster-circle img {
+  scale: 1.12;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+.ring circle {
+  fill: none;
+  stroke: var(--saffron);
+  stroke-width: 4;
+  stroke-dasharray: 1;
+}
+
+.cluster-circle + .cluster-circle circle {
+  stroke: var(--sun);
+}
+
+.cluster-flip::before {
+  left: auto;
+  right: -22px;
+}
+
+.cluster-flip .cluster-main {
+  border-radius: 110px 6px 6px 6px;
+}
+
+.cluster-flip .cluster-circle {
+  left: auto;
+  right: 6%;
+}
+
+.cluster-flip .cluster-circle + .cluster-circle {
+  right: 45%;
+}
+
+@media (max-width: 700px) {
+  .cluster {
+    margin-inline: calc(50% - 50vw);
+    padding-bottom: 25vw;
+  }
+
+  .cluster::before {
+    display: none;
+  }
+
+  .cluster-main {
+    aspect-ratio: 1 / 0.92;
+    border-radius: 0 44vw 0 0;
+  }
+
+  .cluster-flip .cluster-main {
+    border-radius: 44vw 0 0 0;
+  }
+
+  .cluster-circle {
+    width: 46%;
+  }
+
+  .cluster-circle + .cluster-circle {
+    left: 57%;
+    width: 34%;
+  }
+
+  .cluster-flip .cluster-circle + .cluster-circle {
+    left: auto;
+    right: 57%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cluster-main img {
+    transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .js .cluster:not([data-in]) .cluster-main img {
+    transform: scale(1.18);
+  }
+
+  .cluster-circle {
+    --wait: 0.25s;
+
+    transition: transform 0.8s var(--wait) cubic-bezier(0.34, 1.4, 0.5, 1);
+  }
+
+  .cluster-circle + .cluster-circle {
+    --wait: 0.45s;
+  }
+
+  .js .cluster:not([data-in]) .cluster-circle {
+    transform: translateY(40%) scale(0.35);
+  }
+
+  .js .cluster[data-above]:not([data-in]) .cluster-circle {
+    transform: translateY(-40%) scale(0.35);
+  }
+
+  .ring circle {
+    transition: stroke-dashoffset 1.3s calc(var(--wait, 0s) + 0.2s) ease-out;
+  }
+
+  .js .cluster:not([data-in]) .ring circle {
+    stroke-dashoffset: 1;
+  }
+}

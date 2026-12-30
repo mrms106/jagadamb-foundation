@@ -42,15 +42,15 @@ export const slides = [
 ];
 
 export const highlights = [
-  { figure: "25+", text: "schools transformed", href: "/projects#education" },
-  { figure: "50,000+", text: "saplings planted", href: "/projects#environment" },
+  { value: 25, text: "schools transformed", href: "/projects#education" },
+  { value: 50000, text: "saplings planted", href: "/projects#environment" },
   {
-    figure: "100+",
+    value: 100,
     text: "Self-Help Groups supported",
     href: "/projects#women-empowerment",
   },
   {
-    figure: "10,000+",
+    value: 10000,
     text: "people reached through healthcare",
     href: "/projects#healthcare",
   },
@@ -145,6 +145,28 @@ export const impact = [
   {
     value: 20000,
     label: "Lives supported through community and humanitarian initiatives",
+  },
+];
+
+// Two larger stories, each with its own page.
+export const careAndRelief = [
+  {
+    title: "Health",
+    text: "Hearing aids for about 1,200 people, 48 blood donation camps and free health camps.",
+    link: ["See our health work", "/health"],
+    photos: {
+      main: photos.hearingCamp,
+      circles: [photos.earCheck, photos.bloodDonor],
+    },
+  },
+  {
+    title: "Relief",
+    text: "Meals for 1,000 people a day, 15,000+ grain kits and help for families in the Sangli floods.",
+    link: ["See our relief work", "/relief"],
+    photos: {
+      main: photos.kitchenServing,
+      circles: [photos.kitchenBhakri, photos.grainKits],
+    },
   },
 ];
 

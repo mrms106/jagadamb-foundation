@@ -62,3 +62,19 @@
     inset-inline: 0;
   }
 }
+
+@media (max-width: 700px) {
+  .area-row {
+    padding: 26px 0;
+  }
+
+  .area-row h3 {
+    font-size: 29px;
+  }
+
+  /* The sun behind a row also shows while it is pressed */
+
+  .area-row:active::before {
+    transform: none;
+  }
+}

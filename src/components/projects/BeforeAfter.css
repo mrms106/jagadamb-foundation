@@ -150,3 +150,20 @@
     right: 12px;
   }
 }
+
+/* Phones: from edge to edge */
+
+@media (max-width: 700px) {
+  .compare-title {
+    font-size: 25px;
+  }
+
+  .compare-frame {
+    margin-inline: calc(50% - 50vw);
+    border-radius: 0 64px 0 0;
+  }
+
+  .compare-before {
+    aspect-ratio: 1 / 0.86;
+  }
+}

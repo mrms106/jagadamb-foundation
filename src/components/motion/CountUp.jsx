@@ -3,39 +3,38 @@
 import { useEffect, useRef } from "react";
 import { animate } from "framer-motion";
 import { formatNumber } from "@/content/site";
+import { watchView } from "./watchView";
 
-/** Shows the real number in the HTML, then counts up to it once, when first seen. */
+/** Large numbers climb in round steps, so no false exact number is ever shown. */
+const stepFor = (value) => 10 ** Math.max(0, Math.floor(Math.log10(value)) - 1);
+
+/** Shows the real number in the HTML, and counts up to it each time it is seen. */
 export default function CountUp({ value }) {
   const ref = useRef(null);
-  const counted = useRef(false);
 
   useEffect(() => {
     const element = ref.current;
-    if (counted.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    const step = stepFor(value);
     const show = (number) => {
-      element.textContent = formatNumber(Math.round(number));
+      const shown = number >= value ? value : Math.floor(number / step) * step;
+      element.textContent = formatNumber(shown);
     };
 
     let controls;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        counted.current = true;
-        controls = animate(0, value, {
-          duration: 1.6,
-          ease: [0.16, 1, 0.3, 1],
-          onUpdate: show,
-        });
-      },
-      { threshold: 0.6 }
-    );
+    const stopWatching = watchView(element, (isIn) => {
+      controls?.stop();
+      if (!isIn) return show(value);
+      controls = animate(0, value, {
+        duration: 1.3,
+        ease: [0.3, 0.6, 0.5, 1],
+        onUpdate: show,
+      });
+    });
 
-    observer.observe(element);
     return () => {
-      observer.disconnect();
+      stopWatching();
       controls?.stop();
       show(value);
     };

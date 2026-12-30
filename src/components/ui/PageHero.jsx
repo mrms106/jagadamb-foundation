@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Heading from "@/components/motion/Heading";
+import InView from "@/components/motion/InView";
 import Breadcrumbs from "./Breadcrumbs";
 import "./PageHero.css";
 
@@ -15,7 +16,7 @@ export default function PageHero({ name, path, title, lead, photo, children }) {
           {children && <div className="button-row page-hero-actions">{children}</div>}
         </div>
 
-        <div className="page-hero-photo">
+        <InView effect="sun" className="page-hero-photo">
           <div className="page-hero-frame">
             <Image
               src={photo.image}
@@ -25,7 +26,7 @@ export default function PageHero({ name, path, title, lead, photo, children }) {
               sizes="(max-width: 900px) 90vw, 46vw"
             />
           </div>
-        </div>
+        </InView>
       </div>
     </section>
   );

@@ -3,7 +3,10 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { FiMenu, FiX } from "react-icons/fi";
+import { Phone } from "lucide-react";
+import Button from "@/components/ui/Button";
 import { pages, projectLinks } from "@/content/navigation";
+import { contact } from "@/content/site";
 import { socials } from "@/content/socials";
 import Brand from "./Brand";
 import NavItem from "./NavItem";
@@ -58,10 +61,11 @@ export default function Navbar() {
 
           <div id="main-menu" className={`nav-menu ${menuOpen ? "open" : ""}`}>
             <ul className="nav-list">
-              {pages.map((page) => (
+              {pages.map((page, index) => (
                 <NavItem
                   key={page.href}
                   {...page}
+                  turn={index}
                   links={page.href === "/projects" ? projectLinks : undefined}
                   isActive={pathname === page.href}
                   isExpanded={projectsOpen}
@@ -70,6 +74,9 @@ export default function Navbar() {
                 />
               ))}
             </ul>
+            <Button href={contact.phoneHref} Icon={Phone}>
+              Call {contact.phone}
+            </Button>
             {socials.length > 0 && <SocialLinks className="menu-social" />}
           </div>
 

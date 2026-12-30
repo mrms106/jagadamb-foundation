@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Plus, Minus } from "lucide-react";
+import photoLoader from "@/lib/photoLoader";
 import "./OurPrograms.css";
 import sclImage from '../../../assets/photos/school-mural.jpg'
 import plantationImage from '../../../assets/photos/plantation.jpg'
@@ -51,7 +52,7 @@ const programs = [
     description:
       "Forming and strengthening Self-Help Groups, with vocational training, livelihood opportunities and entrepreneurship development.",
     image: womeimg,
-    alt: "Woman working at a sewing machine by a window",
+    alt: "Trainer speaking to students in a computer lab",
     href: "/projects#women-empowerment",
     color: "#ef0e0e",
   },
@@ -374,7 +375,7 @@ export default function OurPrograms() {
                           }}
                         >
                           <img
-                            src={program.image.src ?? program.image}
+                            src={photoLoader({ src: program.image.src, width: 828 })}
                             alt={program.alt}
                             loading="lazy"
                           />
@@ -413,7 +414,7 @@ export default function OurPrograms() {
                 exit="exit"
               >
              <img
-                src={currentProgram.image.src ?? currentProgram.image}
+                src={photoLoader({ src: currentProgram.image.src, width: 1440 })}
                 alt={currentProgram.alt}
                 loading="lazy"
               />

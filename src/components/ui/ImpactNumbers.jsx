@@ -3,7 +3,7 @@ import InView from "@/components/motion/InView";
 import { impactStats, livesSupported } from "@/content/site";
 import "./ImpactNumbers.css";
 
-/** All impact numbers, counted up once. */
+/** All impact numbers, counted up each time they are seen. */
 export default function ImpactNumbers() {
   return (
     <>

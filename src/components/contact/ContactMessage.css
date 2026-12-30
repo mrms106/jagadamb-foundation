@@ -18,3 +18,10 @@
     height: 240px;
   }
 }
+
+@media (max-width: 700px) {
+  .contact-map {
+    height: 200px;
+    margin-top: 20px;
+  }
+}

@@ -1,6 +1,7 @@
 import { ArrowRight, Mail } from "lucide-react";
 import PartnerAreas from "@/components/csr/PartnerAreas";
 import PartnerContact from "@/components/csr/PartnerContact";
+import PartnerProof from "@/components/csr/PartnerProof";
 import PartnerSteps from "@/components/csr/PartnerSteps";
 import PageMain from "@/components/layout/PageMain";
 import Button from "@/components/ui/Button";
@@ -14,7 +15,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "CSR Partnership",
   description:
-    "Partner with Jagdamb Social Foundation on CSR projects in education, healthcare, environment, skill development and women empowerment in Maharashtra.",
+    "CSR projects for companies in Maharashtra: education, healthcare, environment, skill development and women empowerment. See how to plan a project with us.",
   path: "/csr",
   preview: "csr",
   previewAlt: "Students around a robotic arm in training beside the Jagdamb logo",
@@ -42,6 +43,7 @@ export default function CsrPage() {
         </Button>
       </PageHero>
       <PartnerAreas />
+      <PartnerProof />
       <PartnerSteps />
       <section className="section" aria-labelledby="csr-impact-title">
         <div className="wrap">

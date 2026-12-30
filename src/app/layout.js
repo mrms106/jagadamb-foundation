@@ -3,6 +3,7 @@ import "./globals.css";
 import { Mukta } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
+import PhoneBar from "@/components/layout/PhoneBar";
 import SiteLoader from "@/components/layout/SiteLoader";
 import JsonLd from "@/components/seo/JsonLd";
 import { siteSchema } from "@/lib/schema";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         {children}
         <Footer />
+        <PhoneBar />
       </body>
     </html>
   );
